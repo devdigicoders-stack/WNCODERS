@@ -164,8 +164,8 @@ export default function PrivacyPolicy() {
             If you have any questions, concerns, or requests regarding this Privacy Policy or how we handle your data, please don't hesitate to reach out to our team:
           </p>
           <div className="bg-gray-50 p-4 rounded-lg border border-gray-100">
-            <p><strong>Email:</strong> <a href="mailto:info@worknestconnect.com" className="text-[#00C265] hover:underline">info@worknestconnect.com</a></p>
-            <p className="mt-2"><strong>Phone:</strong> +974 31175515 / +974 31171127</p>
+            <p><strong>Email:</strong> <a href="mailto:info@wncoders.com" className="text-[#00C265] hover:underline">info@wncoders.com</a></p>
+            <p className="mt-2"><strong>Phone:</strong> +974 31175515</p>
             <p className="mt-2"><strong>Address:</strong> 4th Floor, Office 405, Room 09, Central Complex, Near Doha Municipality, B Ring Rd, Doha, Qatar</p>
           </div>
         </>
@@ -178,28 +178,28 @@ export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
       {/* Dark Header Section */}
-      <div className="bg-[#040f1a] pt-32 pb-24 px-6 sm:px-10 relative overflow-hidden">
-        <div className="max-w-[1200px] mx-auto relative z-10 flex justify-between items-center">
+      <div className="bg-[#040f1a] pt-16 sm:pt-20 pb-16 sm:pb-20 px-6 sm:px-8 relative overflow-hidden">
+        <div className="max-w-[1480px] mx-auto relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="max-w-2xl">
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#00C265]/10 text-[#00C265] text-sm font-medium mb-6">
               <LuShieldCheck className="mr-2" size={16} />
               PRIVACY POLICY
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">Privacy Policy</h1>
-            <p className="text-gray-400 text-lg leading-relaxed">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">Privacy Policy</h1>
+            <p className="text-gray-400 text-base sm:text-lg leading-relaxed">
               Your privacy is important to us. This Privacy Policy explains how 
               <span className="text-[#00C265]"> WNCoders</span> collects, uses, and protects your IT project and personal information.
             </p>
           </div>
           
           {/* Image Graphic on Right */}
-          <div className="hidden md:block absolute right-10 top-1/2 -translate-y-1/2">
+          <div className="hidden md:block shrink-0">
              <Image 
                 src="/wncoders-privacy-policy.png" 
                 alt="Privacy Policy Graphic" 
-                width={480} 
-                height={480} 
-                className="w-auto h-auto object-contain opacity-90 drop-shadow-2xl"
+                width={420} 
+                height={420} 
+                className="w-auto h-48 lg:h-60 object-contain opacity-90 drop-shadow-2xl"
                 priority
              />
           </div>
@@ -210,12 +210,12 @@ export default function PrivacyPolicy() {
 
       {/* Content Section */}
       <div className="flex-grow">
-        <div className="max-w-[1200px] mx-auto px-6 sm:px-10 py-12 md:py-16 relative z-20">
+        <div className="max-w-[1480px] mx-auto px-6 sm:px-8 py-12 md:py-16 relative z-20">
           <div className="flex flex-col lg:flex-row gap-8">
             
             {/* Left Sidebar */}
-            <div className="w-full lg:w-1/4 shrink-0">
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden sticky top-24">
+            <div className="w-full lg:w-[320px] shrink-0">
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden sticky top-28">
                 <ul className="flex flex-col py-2">
                   {sidebarLinks.map((link) => (
                     <li key={link.id}>

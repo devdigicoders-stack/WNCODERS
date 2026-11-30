@@ -5,9 +5,11 @@ import { toast } from 'react-toastify';
 interface DemoModalProps {
   isOpen: boolean;
   onClose: () => void;
+  title?: string;
+  subtitle?: string;
 }
 
-export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
+export default function DemoModal({ isOpen, onClose, title, subtitle }: DemoModalProps) {
   const [formData, setFormData] = useState({
     fullName: '',
     phoneNumber: '',
@@ -73,10 +75,10 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
         {/* Header */}
         <div className="pt-8 px-8 pb-4">
           <h3 className="text-[24px] font-bold text-[#0f172a] mb-2">
-            Request Consultation
+            {title || 'Request Consultation'}
           </h3>
           <p className="text-gray-500 text-[15px]">
-            Fill out the form below and our team will get back to you shortly.
+            {subtitle || 'Fill out the form below and our team will get back to you shortly.'}
           </p>
         </div>
 

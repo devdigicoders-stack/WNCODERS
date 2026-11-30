@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Roboto, Roboto_Mono } from "next/font/google";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ToastProvider from "../components/ToastProvider";
 import ScrollToTop from "../components/ScrollToTop";
 import PageTransitionLoader from "../components/PageTransitionLoader";
-import SocialSidebar from "../components/SocialSidebar";
 import AnnouncementBar from "../components/AnnouncementBar";
 import FloatingContact from "../components/FloatingContact";
+import EnquirySidebar from "../components/EnquirySidebar";
+import ScrollAnimationProvider from "../components/ScrollAnimationProvider";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const roboto = Roboto({
+  variable: "--font-roboto",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const robotoMono = Roboto_Mono({
+  variable: "--font-roboto-mono",
   subsets: ["latin"],
 });
 
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${roboto.variable} ${robotoMono.variable} h-full antialiased`}
     >
       <head>
         {/* Preconnect to Google servers for faster font & translate loading */}
@@ -88,11 +89,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ToastProvider />
         <AnnouncementBar />
         <Navbar />
-        <SocialSidebar />
-        {children}
+        <ScrollAnimationProvider>
+          {children}
+        </ScrollAnimationProvider>
         <Footer />
         <ScrollToTop />
         <FloatingContact />
+        <EnquirySidebar />
       </body>
     </html>
   );

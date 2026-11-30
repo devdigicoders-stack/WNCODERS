@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   compress: true,
 
   images: {
+    // Allow local development server images
+    dangerouslyAllowLocalIP: true,
     // Prioritize modern formats: AVIF (smallest) > WebP > original
     formats: ['image/avif', 'image/webp'],
     // Cache optimized images for 60 days

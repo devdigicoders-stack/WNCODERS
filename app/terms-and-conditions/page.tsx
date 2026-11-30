@@ -131,7 +131,7 @@ export default function TermsAndConditions() {
       num: '10',
       content: (
         <p>
-          If you have any questions or require clarification about these Terms and Conditions before initiating a project with us, please contact us at <strong>info@worknestconnect.com</strong> or call us at <strong>+974 31175515</strong>.
+          If you have any questions or require clarification about these Terms and Conditions before initiating a project with us, please contact us at <strong>info@wncoders.com</strong> or call us at <strong>+974 31175515</strong>.
         </p>
       )
     }
@@ -142,28 +142,28 @@ export default function TermsAndConditions() {
   return (
     <div className="min-h-screen bg-[#f8fafc] flex flex-col">
       {/* Dark Header Section */}
-      <div className="bg-[#040f1a] pt-32 pb-24 px-6 sm:px-10 relative overflow-hidden">
-        <div className="max-w-[1200px] mx-auto relative z-10 flex justify-between items-center">
+      <div className="bg-[#040f1a] pt-16 sm:pt-20 pb-16 sm:pb-20 px-6 sm:px-8 relative overflow-hidden">
+        <div className="max-w-[1480px] mx-auto relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="max-w-2xl">
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#00C265]/10 text-[#00C265] text-sm font-medium mb-6 border border-[#00C265]/20">
               <LuFileCheck className="mr-2" size={16} />
               TERMS & CONDITIONS
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">Terms and Conditions</h1>
-            <p className="text-gray-400 text-lg leading-relaxed max-w-xl">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">Terms and Conditions</h1>
+            <p className="text-gray-400 text-base sm:text-lg leading-relaxed max-w-xl">
               Please read these terms and conditions carefully before using 
               <span className="text-[#00C265]"> WNCoders</span> services and website.
             </p>
           </div>
           
           {/* Image Graphic on Right */}
-          <div className="hidden md:block absolute right-10 top-1/2 -translate-y-1/2">
+          <div className="hidden md:block shrink-0">
              <Image 
                 src="/wncoders-terms-and-conditions.png" 
                 alt="Terms and Conditions Graphic" 
-                width={480} 
-                height={480} 
-                className="w-auto h-auto object-contain opacity-90 drop-shadow-2xl"
+                width={420} 
+                height={420} 
+                className="w-auto h-48 lg:h-60 object-contain opacity-90 drop-shadow-2xl"
                 priority
              />
           </div>
@@ -174,12 +174,12 @@ export default function TermsAndConditions() {
 
       {/* Content Section */}
       <div className="flex-grow">
-        <div className="max-w-[1200px] mx-auto px-6 sm:px-10 py-12 md:py-16 relative z-20">
+        <div className="max-w-[1480px] mx-auto px-6 sm:px-8 py-12 md:py-16 relative z-20">
           <div className="flex flex-col lg:flex-row gap-8">
             
             {/* Left Sidebar */}
-            <div className="w-full lg:w-[300px] shrink-0">
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden sticky top-24">
+            <div className="w-full lg:w-[320px] shrink-0">
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden sticky top-28">
                 <ul className="flex flex-col py-2">
                   {sidebarLinks.map((link) => (
                     <li key={link.id}>

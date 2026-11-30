@@ -1,66 +1,160 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { LuArrowRight, LuRocket, LuSmile, LuTrophy, LuMonitor, LuSmartphone, LuShoppingCart, LuBuilding, LuGlobe, LuMessageSquare, LuCode, LuHandshake, LuPhone } from 'react-icons/lu';
-import { SiWhatsapp } from 'react-icons/si';
-import StartProjectButton from '@/components/StartProjectButton';
+import { 
+  LuRocket, LuSmile, LuTrophy, LuLayers, LuShieldCheck, LuCpu, LuZap,
+  LuCompass, LuPalette, LuCode, LuArrowRight, LuCircleCheck, LuCheck,
+  LuSmartphone, LuGlobe, LuDatabase, LuServer, LuLock
+} from 'react-icons/lu';
+import { FaWhatsapp } from 'react-icons/fa';
+import ProjectsGridClient from './ProjectsGridClient';
 
 export const metadata: Metadata = {
   title: 'Our Projects | WNCoders Portfolio',
-  description: 'Explore the recent digital solutions we have built.',
+  description: 'Explore the recent custom software, web platforms, and mobile applications built by WNCoders in Qatar.',
 };
 
 async function getProjectsData() {
   try {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
-    const res = await fetch(`${apiUrl}/projects`, { next: { revalidate: 60 } });
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+    if (!apiUrl) return [];
+    
+    // 3s timeout for reliable backend connection
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 3000);
+    
+    const res = await fetch(`${apiUrl}/projects`, { 
+      cache: 'no-store',
+      signal: controller.signal 
+    });
+    clearTimeout(timeout);
+    
     if (!res.ok) return [];
     return res.json();
-  } catch (error) {
-    console.error("Failed to fetch projects:", error);
+  } catch {
     return [];
   }
 }
 
 export default async function ProjectsPage() {
   const stats = [
-    { icon: <LuRocket size={24} />, value: "120+", label: "Projects Completed" },
-    { icon: <LuSmile size={24} />, value: "98%", label: "Client Satisfaction" },
-    { icon: <LuTrophy size={24} />, value: "5+", label: "Years Experience" }
-  ];
-
-  const dummyProjects = [
-    { title: "Analytics Dashboard", category: "Web Development", image: "/image copy 11.png", desc: "A comprehensive analytics dashboard for real-time data visualization and business insights.", icon: <LuMonitor size={24} /> },
-    { title: "FitTrack Mobile App", category: "Mobile Apps", image: "/image copy 10.png", desc: "A fitness tracking app that helps users monitor workouts, track progress, and achieve their goals.", icon: <LuSmartphone size={24} /> },
-    { title: "UrbanMart E-commerce", category: "E-commerce", image: "/WebDevlopmeet.png", desc: "A full-featured e-commerce platform with seamless shopping experience and secure payments.", icon: <LuShoppingCart size={24} /> },
-    { title: "ERP Management System", category: "Enterprise Solutions", image: "/image copy 11.png", desc: "An enterprise resource planning system to streamline operations and improve business efficiency.", icon: <LuBuilding size={24} /> },
-    { title: "Travel Booking Platform", category: "Web Development", image: "/database_api_graphic.jpg", desc: "A travel booking platform with hotel reservations, tour packages, and easy booking management.", icon: <LuGlobe size={24} /> },
-    { title: "Chat Application", category: "Web Development", image: "/image copy 10.png", desc: "Real-time chat application with private messaging, group chats, and secure communication.", icon: <LuMessageSquare size={24} /> }
+    { icon: <LuRocket size={20} />, value: "120+", label: "Projects Delivered" },
+    { icon: <LuSmile size={20} />, value: "98%", label: "Client Satisfaction" },
+    { icon: <LuTrophy size={20} />, value: "5+", label: "Years Experience" }
   ];
 
   const fetchedProjects = await getProjectsData();
-  const backendUrl = process.env.NEXT_PUBLIC_API_URL?.replace('/api', '') || 'http://localhost:5000';
+  const backendUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') || 'http://localhost:5000';
 
-  const projects = fetchedProjects.length > 0 
-    ? fetchedProjects.map((p: any) => ({
-        title: p.title,
-        category: p.category?.name || p.category || "General",
-        image: p.imageUrl?.startsWith('http') ? p.imageUrl : `${backendUrl}${p.imageUrl}`,
-        desc: p.description,
-        projectLink: p.projectLink || "#",
-        icon: <LuMonitor size={24} /> // default icon for fetched projects
-      }))
-    : dummyProjects;
+  const projects = fetchedProjects.map((p: any) => {
+    let imgUrl = p.imageUrl || "/wncoders-innovative-software-projects.png";
+    if (!imgUrl.startsWith('http')) {
+      if (imgUrl.startsWith('/uploads')) {
+        imgUrl = `${backendUrl}${imgUrl}`;
+      } else if (!imgUrl.startsWith('/')) {
+        imgUrl = `${backendUrl}/uploads/${imgUrl}`;
+      }
+    }
+    return {
+      title: p.title,
+      category: p.category?.name || p.category || "Web Development",
+      image: imgUrl,
+      desc: p.description,
+      projectLink: p.projectLink || "#"
+    };
+  });
+
+  const engineeringPillars = [
+    {
+      icon: <LuGlobe size={26} />,
+      title: "Frontend & Web Platforms",
+      desc: "Architected with Next.js 15, TypeScript, and modern headless architectures. Delivering 95+ Core Web Vitals, bank-grade encryption, and seamless bilingual Arabic/English UX.",
+      techs: ["Next.js 15", "TypeScript", "Tailwind CSS", "React"]
+    },
+    {
+      icon: <LuSmartphone size={26} />,
+      title: "Cross-Platform Mobile Apps",
+      desc: "High-performance iOS & Android applications engineered with Flutter and React Native. Includes native biometric security, offline caching, and sub-50ms transaction speeds.",
+      techs: ["Flutter", "React Native", "iOS / Android", "Push APIs"]
+    },
+    {
+      icon: <LuDatabase size={26} />,
+      title: "Microservices & Cloud APIs",
+      desc: "Resilient serverless and containerized backends powered by Node.js, Python, PostgreSQL, and Redis caching. Engineered to scale effortlessly past millions of requests.",
+      techs: ["Node.js", "Python", "PostgreSQL", "Redis", "GraphQL"]
+    },
+    {
+      icon: <LuServer size={26} />,
+      title: "Cloud Infrastructure & DevOps",
+      desc: "Zero-downtime cloud deployments across AWS and Azure. Configured with automated CI/CD pipelines, container orchestration via Docker/Kubernetes, and DDoS mitigation.",
+      techs: ["AWS / Azure", "Docker", "Kubernetes", "CI/CD Pipelines"]
+    }
+  ];
+
+  const deliveryMethodology = [
+    {
+      step: "01",
+      icon: <LuCompass size={24} />,
+      title: "Technical Scoping & Architecture",
+      desc: "We analyze functional workflows, database schemas, and threat vectors to build a comprehensive technical specification and sprint roadmap."
+    },
+    {
+      step: "02",
+      icon: <LuPalette size={24} />,
+      title: "Interactive Prototyping & UX",
+      desc: "Clickable Figma prototypes with localized RTL/LTR typography, modern design tokens, and user flow validation prior to engineering."
+    },
+    {
+      step: "03",
+      icon: <LuCode size={24} />,
+      title: "Agile Sprints & Automated QA",
+      desc: "Clean code developed in 2-week agile sprints. Automated unit, integration, and security regression tests run with every pull request."
+    },
+    {
+      step: "04",
+      icon: <LuRocket size={24} />,
+      title: "Production Launch & 24/7 SLA",
+      desc: "Smooth production deployment with automated failover, live cloud monitoring, and dedicated maintenance SLAs guaranteeing peak uptime."
+    }
+  ];
+
+  const enterpriseStandards = [
+    {
+      icon: <LuShieldCheck size={28} />,
+      metric: "99.99%",
+      label: "Uptime SLA Guarantee",
+      desc: "Multi-region cloud redundancy and automated failover architectures designed to support high-traffic business operations without disruption."
+    },
+    {
+      icon: <LuLock size={28} />,
+      metric: "100%",
+      label: "Qatar Data Sovereignty",
+      desc: "Compliance with regional data governance and local cloud infrastructure hosting requirements for enterprises and government sectors."
+    },
+    {
+      icon: <LuZap size={28} />,
+      metric: "<100ms",
+      label: "Sub-Second Latency",
+      desc: "Edge-cached delivery and aggressive database indexing delivering lightning-fast response times across mobile and web interfaces."
+    },
+    {
+      icon: <LuLayers size={28} />,
+      metric: "100%",
+      label: "Complete IP Ownership",
+      desc: "Full source code, intellectual property rights, and design assets are fully transferred upon delivery with zero vendor lock-in."
+    }
+  ];
 
   return (
     <main className="flex flex-col flex-1 bg-[#f8f9fa] font-sans min-h-screen">
-      {/* Hero Section */}
-      <section className="bg-[#040f1a] text-white relative overflow-hidden pt-12 pb-12 lg:pt-16 lg:pb-16">
+      
+      {/* 1. Hero Section */}
+      <section className="bg-[#040f1a] text-white relative overflow-hidden pt-12 pb-12 lg:pt-16 lg:pb-16 px-6 sm:px-8">
         {/* Background Gradients */}
         <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#00C265]/10 rounded-full blur-[150px] pointer-events-none" />
         <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-[#00C265]/10 rounded-full blur-[120px] pointer-events-none" />
         
-        <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-10 flex flex-col lg:flex-row items-center justify-between z-10 relative gap-12 lg:gap-8">
+        <div className="w-full max-w-[1480px] mx-auto flex flex-col lg:flex-row items-center justify-between z-10 relative gap-12 lg:gap-8">
           
           {/* Left Content */}
           <div className="w-full lg:w-1/2 flex flex-col items-start text-left">
@@ -74,24 +168,25 @@ export default async function ProjectsPage() {
               </div>
             </div>
             
-            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.1] text-white mb-6">
-              Delivering Modern POS & Business Software <br className="hidden sm:block" /> That Drives <span className="text-[#00C265]">Commercial Success in Qatar.</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-tight text-white mb-5 max-w-2xl">
+              Scalable Custom Software & <br className="hidden sm:block" />
+              <span className="text-[#00C265]">Digital Engineering Solutions in Qatar</span>
             </h1>
             
-            <p className="text-gray-400 text-[17px] max-w-lg mb-10 leading-relaxed">
-              We build high-quality custom software development in Qatar that helps businesses in Doha scale and succeed.
+            <p className="text-gray-400 text-[15px] sm:text-[16px] max-w-xl mb-8 leading-relaxed">
+              We architect high-performance web platforms, enterprise ERP systems, and modern mobile apps engineered to accelerate commercial growth across Doha and the GCC.
             </p>
             
             {/* Stats Row */}
-            <div className="flex flex-wrap items-center gap-6 sm:gap-10">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 mt-2">
               {stats.map((stat, idx) => (
-                <div key={idx} className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-lg border border-[#00C265]/30 bg-[#00C265]/5 flex items-center justify-center text-[#00C265]">
+                <div key={idx} className="flex items-center gap-3 border border-gray-800 p-3 lg:p-4 bg-white/5">
+                  <div className="w-10 h-10 bg-[#00C265]/10 flex items-center justify-center text-[#00C265]">
                     {stat.icon}
                   </div>
                   <div>
-                    <div className="text-xl font-bold text-white leading-none mb-1">{stat.value}</div>
-                    <div className="text-gray-400 text-xs font-medium">{stat.label}</div>
+                    <div className="text-lg lg:text-xl font-bold text-white leading-none mb-1">{stat.value}</div>
+                    <div className="text-gray-400 text-[11px] font-medium">{stat.label}</div>
                   </div>
                 </div>
               ))}
@@ -99,12 +194,13 @@ export default async function ProjectsPage() {
           </div>
           
           {/* Right Image */}
-          <div className="w-full lg:w-1/2 flex justify-center lg:justify-end relative">
+          <div className="w-full lg:w-1/2 flex justify-center lg:justify-end relative mt-10 lg:mt-0">
             <div className="relative w-full max-w-[600px] aspect-[4/3]">
               <Image 
                 src="/wncoders-innovative-software-projects.png" 
-                alt="Innovative Solutions" 
+                alt="Innovative Software Projects" 
                 fill
+                sizes="(max-width: 1024px) 100vw, 600px"
                 className="object-contain drop-shadow-[0_0_40px_rgba(0,194,101,0.2)] animate-[pulse_8s_ease-in-out_infinite]"
                 priority
               />
@@ -114,13 +210,13 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      {/* Projects Section */}
-      <section className="py-24 px-6 sm:px-10 bg-white">
-        <div className="max-w-[1400px] mx-auto flex flex-col items-center">
+      {/* 2. Projects Showcase Section (Home Page Card Design) */}
+      <section className="pt-14 sm:pt-16 pb-16 sm:pb-20 px-6 sm:px-8 bg-white border-t border-gray-100">
+        <div className="max-w-[1480px] mx-auto flex flex-col items-center">
           
-          <div className="flex items-center gap-2 mb-4">
+          <div className="flex items-center gap-2 mb-3">
             <span className="text-[#00C265] text-[13px] font-bold tracking-[0.15em] uppercase">
-              OUR WORK
+              PORTFOLIO SHOWCASE
             </span>
             <div className="flex gap-[2px]">
                <div className="w-1.5 h-1.5 bg-[#00C265] rotate-45"></div>
@@ -128,125 +224,228 @@ export default async function ProjectsPage() {
             </div>
           </div>
           
-          <h2 className="text-4xl md:text-5xl font-bold text-[#040f1a] mb-6 text-center">
-            Featured <span className="text-[#00C265]">Projects</span>
+          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#040f1a] mb-3 text-center leading-tight max-w-2xl">
+            Featured Software & <br className="hidden sm:block" />
+            <span className="text-[#00C265]">Digital Product Engineering</span>
           </h2>
           
-          <p className="text-gray-500 text-center max-w-2xl mx-auto mb-12 text-[17px] leading-relaxed">
-            Explore our recent work across diverse industries. Each project reflects our commitment to advanced ecommerce development and AI solutions in Qatar.
+          <p className="text-gray-500 text-center max-w-2xl mx-auto mb-10 text-[14px] sm:text-[15px] leading-relaxed">
+            Explore our recent client implementations across diverse commercial industries in Qatar and the GCC.
           </p>
-          
 
-          {/* Projects Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
-            {projects.map((project: any, idx: number) => (
-              <div key={idx} className="bg-white rounded-[24px] border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] overflow-hidden group hover:shadow-[0_10px_40px_rgba(0,194,101,0.08)] transition-all duration-300 flex flex-col">
-                <div className="w-full h-[260px] bg-[#f8f9fa] relative overflow-hidden flex items-center justify-center pt-8 px-6">
-                  <div className="relative w-full h-full rounded-t-xl overflow-hidden shadow-lg shadow-gray-200/50">
-                     <Image src={project.image} alt={project.title} fill className="object-contain group-hover:scale-105 transition-transform duration-700" />
+          {/* Interactive Project Grid Client */}
+          <ProjectsGridClient projects={projects} />
+          
+        </div>
+      </section>
+
+      {/* 3. Engineering Stack & Architecture Standards */}
+      <section className="pt-16 sm:pt-20 pb-16 sm:pb-20 px-6 sm:px-8 bg-white border-t border-gray-100">
+        <div className="max-w-[1480px] mx-auto flex flex-col items-center">
+          
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-[#00C265] text-[13px] font-bold tracking-[0.15em] uppercase">
+              ARCHITECTURE & STACK
+            </span>
+            <div className="flex gap-[2px]">
+               <div className="w-1.5 h-1.5 bg-[#00C265] rotate-45"></div>
+               <div className="w-1.5 h-1.5 bg-[#00C265] rotate-45"></div>
+            </div>
+          </div>
+          
+          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#040f1a] mb-3 text-center leading-tight max-w-2xl">
+            Battle-Tested Tech Stacks Built for <br className="hidden sm:block" />
+            <span className="text-[#00C265]">Speed, High Availability & Security</span>
+          </h2>
+          
+          <p className="text-gray-500 text-center max-w-2xl mx-auto mb-12 text-[14px] sm:text-[15px] leading-relaxed">
+            We avoid legacy tech and engineer your digital products using modern cloud-native architectures.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+            {engineeringPillars.map((pillar, idx) => (
+              <div 
+                key={idx}
+                className="bg-[#f8f9fa] border border-gray-200/80 p-7 flex flex-col justify-between hover:border-[#00C265] hover:shadow-[0_12px_32px_rgba(0,194,101,0.08)] transition-all duration-300 group"
+              >
+                <div>
+                  <div className="w-12 h-12 bg-[#00C265]/10 flex items-center justify-center text-[#00C265] mb-5 group-hover:scale-105 transition-transform duration-300">
+                    {pillar.icon}
                   </div>
                   
-                  {/* Floating Icon */}
-                  <div className="absolute bottom-4 left-6 w-12 h-12 rounded-xl bg-white shadow-lg border border-gray-100 flex items-center justify-center text-[#00C265] z-10 group-hover:-translate-y-1 transition-transform">
-                    {project.icon}
-                  </div>
-                </div>
-                
-                <div className="p-8 flex flex-col flex-1 bg-white">
-                  <h3 className="text-[22px] font-bold text-[#040f1a] mb-2">{project.title}</h3>
-                  <span className="text-[#00C265] text-[13px] font-bold mb-4 inline-block">{project.category}</span>
+                  <h3 className="text-lg font-bold text-[#040f1a] mb-2.5 group-hover:text-[#00C265] transition-colors">
+                    {pillar.title}
+                  </h3>
                   
-                  <p className="text-gray-500 text-[15px] leading-relaxed mb-8 flex-1">
-                    {project.desc}
+                  <p className="text-gray-600 text-[13px] leading-relaxed mb-6">
+                    {pillar.desc}
                   </p>
-                  
-                  <div className="flex w-full gap-2 mt-auto">
-                    <Link href={project.projectLink || "#"} target="_blank" className="flex-1 flex items-center justify-center gap-1.5 text-white bg-[#00C265] font-semibold text-[12px] hover:bg-[#00a857] transition-colors rounded-md py-2.5 shadow-sm">
-                      Visit <LuArrowRight size={14} />
-                    </Link>
-                    <a href="tel:+97431175515" className="flex-1 flex items-center justify-center gap-1.5 text-gray-700 bg-gray-100 font-semibold text-[12px] hover:bg-gray-200 transition-colors rounded-md py-2.5">
-                      <LuPhone size={14} /> Call
-                    </a>
-                    <a href="https://wa.me/97431175515" target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-1.5 text-white bg-[#25D366] font-semibold text-[12px] hover:bg-[#128C7E] transition-colors rounded-md py-2.5 shadow-sm">
-                      <SiWhatsapp size={14} /> WhatsApp
-                    </a>
-                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-gray-200/60">
+                  {pillar.techs.map((tech, tIdx) => (
+                    <span 
+                      key={tIdx}
+                      className="text-[11px] font-semibold px-2 py-0.5 bg-white text-gray-700 border border-gray-200"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </div>
             ))}
           </div>
+
         </div>
       </section>
 
-      {/* Bottom Stats Section */}
-      <section className="bg-[#f8f9fa] py-16 px-6 sm:px-10 border-t border-gray-100 mb-10">
-        <div className="max-w-[1200px] mx-auto bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 p-8 md:p-12 flex flex-wrap items-center justify-between gap-8">
-           <div className="flex items-center gap-5">
-             <div className="w-14 h-14 rounded-2xl bg-[#00C265]/10 flex items-center justify-center text-[#00C265]">
-               <LuBuilding size={28} />
-             </div>
-             <div>
-               <div className="text-[28px] font-bold text-[#040f1a] leading-tight">120+</div>
-               <div className="text-gray-500 text-sm font-medium">Projects Completed</div>
-             </div>
-           </div>
-           
-           <div className="hidden lg:block w-px h-16 bg-gray-100"></div>
-
-           <div className="flex items-center gap-5">
-             <div className="w-14 h-14 rounded-2xl bg-[#00C265]/10 flex items-center justify-center text-[#00C265]">
-               <LuSmile size={28} />
-             </div>
-             <div>
-               <div className="text-[28px] font-bold text-[#040f1a] leading-tight">80+</div>
-               <div className="text-gray-500 text-sm font-medium">Happy Clients</div>
-             </div>
-           </div>
-           
-           <div className="hidden lg:block w-px h-16 bg-gray-100"></div>
-
-           <div className="flex items-center gap-5">
-             <div className="w-14 h-14 rounded-2xl bg-[#00C265]/10 flex items-center justify-center text-[#00C265]">
-               <LuCode size={28} />
-             </div>
-             <div>
-               <div className="text-[28px] font-bold text-[#040f1a] leading-tight">250K+</div>
-               <div className="text-gray-500 text-sm font-medium">Lines of Code</div>
-             </div>
-           </div>
-           
-           <div className="hidden lg:block w-px h-16 bg-gray-100"></div>
-
-           <div className="flex items-center gap-5">
-             <div className="w-14 h-14 rounded-2xl bg-[#00C265]/10 flex items-center justify-center text-[#00C265]">
-               <LuTrophy size={28} />
-             </div>
-             <div>
-               <div className="text-[28px] font-bold text-[#040f1a] leading-tight">5+</div>
-               <div className="text-gray-500 text-sm font-medium">Years Experience</div>
-             </div>
-           </div>
-        </div>
-      </section>
-      {/* CTA Section */}
-      <section className="py-20 px-6 sm:px-10 bg-white">
-        <div className="max-w-[1400px] mx-auto bg-[#040f1a] rounded-3xl p-8 lg:p-12 flex flex-col md:flex-row items-center justify-between gap-10 shadow-xl overflow-hidden relative">
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#00C265]/10 rounded-full blur-[100px] pointer-events-none" />
+      {/* 4. Enterprise Capabilities & Quality Standards (Dark Themed) */}
+      <section className="pt-16 sm:pt-20 pb-16 sm:pb-20 px-6 sm:px-8 bg-[#040f1a] text-white relative overflow-hidden border-t border-gray-800/80">
+        <div className="absolute top-1/4 right-1/4 w-[450px] h-[450px] bg-[#00C265]/10 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-[350px] h-[350px] bg-[#00C265]/10 rounded-full blur-[120px] pointer-events-none" />
+        
+        <div className="max-w-[1480px] mx-auto flex flex-col items-center relative z-10">
           
-          <div className="flex flex-col md:flex-row items-center gap-8 text-center md:text-left z-10">
-             <div className="w-20 h-20 rounded-full bg-[#00C265]/10 border border-[#00C265]/30 flex items-center justify-center text-[#00C265] shrink-0">
-               <LuHandshake size={36} />
-             </div>
-             <div>
-                <h2 className="text-3xl font-bold text-white mb-3">Let's Build Something Amazing Together</h2>
-                <p className="text-gray-400 text-base max-w-xl">
-                  Join our list of satisfied clients and accelerate your business growth with our cutting-edge digital solutions.
-                </p>
-             </div>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-[#00C265] text-[13px] font-bold tracking-[0.15em] uppercase">
+              ENTERPRISE CAPABILITIES
+            </span>
+            <div className="flex gap-[2px]">
+               <div className="w-1.5 h-1.5 bg-[#00C265] rotate-45"></div>
+               <div className="w-1.5 h-1.5 bg-[#00C265] rotate-45"></div>
+            </div>
           </div>
           
-          <div className="z-10 shrink-0 w-full md:w-auto">
-             <StartProjectButton />
+          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-white mb-3 text-center leading-tight max-w-2xl">
+            Engineered to Meet Strict Enterprise & <br className="hidden sm:block" />
+            <span className="text-[#00C265]">Government Standards in Doha</span>
+          </h2>
+          
+          <p className="text-gray-400 text-center max-w-2xl mx-auto mb-12 text-[14px] sm:text-[15px] leading-relaxed">
+            Every software platform we engineer is tailored to enterprise governance, data security, and scalability.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+            {enterpriseStandards.map((std, idx) => (
+              <div 
+                key={idx}
+                className="bg-white/5 border border-gray-800 p-7 flex flex-col justify-between hover:border-[#00C265]/60 hover:bg-white/[0.07] transition-all duration-300 group"
+              >
+                <div>
+                  <div className="w-12 h-12 bg-[#00C265]/10 border border-[#00C265]/30 flex items-center justify-center text-[#00C265] mb-5">
+                    {std.icon}
+                  </div>
+                  
+                  <div className="text-3xl font-extrabold text-[#00C265] mb-1 font-mono tracking-tight">
+                    {std.metric}
+                  </div>
+                  
+                  <h3 className="text-base font-bold text-white mb-2">
+                    {std.label}
+                  </h3>
+                  
+                  <p className="text-gray-400 text-[13px] leading-relaxed">
+                    {std.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 5. Project Delivery Methodology & Quality Benchmarks */}
+      <section className="pt-16 sm:pt-20 pb-16 sm:pb-20 px-6 sm:px-8 bg-[#f8fafc] border-t border-b border-gray-100">
+        <div className="max-w-[1480px] mx-auto flex flex-col items-center">
+          
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-[#00C265] text-[13px] font-bold tracking-[0.15em] uppercase">
+              OUR METHODOLOGY
+            </span>
+            <div className="flex gap-[2px]">
+               <div className="w-1.5 h-1.5 bg-[#00C265] rotate-45"></div>
+               <div className="w-1.5 h-1.5 bg-[#00C265] rotate-45"></div>
+            </div>
+          </div>
+          
+          <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#040f1a] mb-3 text-center leading-tight max-w-2xl">
+            A Transparent 4-Stage Agile <br className="hidden sm:block" />
+            <span className="text-[#00C265]">Development & Deployment Process</span>
+          </h2>
+          
+          <p className="text-gray-500 text-center max-w-2xl mx-auto mb-12 text-[14px] sm:text-[15px] leading-relaxed">
+            Milestone-driven accountability with weekly demo calls and continuous integration.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+            {deliveryMethodology.map((method, idx) => (
+              <div 
+                key={idx}
+                className="bg-white border border-gray-200/80 p-7 flex flex-col justify-between hover:border-[#00C265] hover:shadow-[0_8px_24px_rgba(0,194,101,0.06)] transition-all duration-300 relative group"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="text-3xl font-extrabold text-gray-200 font-mono group-hover:text-[#00C265] transition-colors">
+                      {method.step}
+                    </span>
+                    <div className="w-10 h-10 bg-[#00C265]/10 flex items-center justify-center text-[#00C265]">
+                      {method.icon}
+                    </div>
+                  </div>
+                  
+                  <h3 className="text-base font-bold text-[#040f1a] mb-2.5 group-hover:text-[#00C265] transition-colors">
+                    {method.title}
+                  </h3>
+                  
+                  <p className="text-gray-600 text-[13px] leading-relaxed">
+                    {method.desc}
+                  </p>
+                </div>
+
+                <div className="pt-5 mt-5 border-t border-gray-100 flex items-center gap-1.5 text-xs font-semibold text-[#00C265]">
+                  <span>Stage {method.step} of 04</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 6. Consultation & Technical Discussion CTA Section */}
+      <section className="pt-16 sm:pt-20 pb-20 sm:pb-24 px-6 sm:px-8 bg-white">
+        <div className="max-w-[1480px] mx-auto bg-[#040f1a] p-8 sm:p-12 lg:p-14 border border-gray-800 text-white relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-10">
+          <div className="absolute top-0 right-0 w-[450px] h-[450px] bg-[#00C265]/10 rounded-full blur-[130px] pointer-events-none" />
+          
+          <div className="flex flex-col items-start max-w-2xl relative z-10">
+            <span className="text-[#00C265] text-xs font-bold tracking-[0.2em] uppercase mb-2">
+              HAVE A DIGITAL PROJECT IN MIND?
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-white leading-tight mb-4">
+              Let's Discuss Your Architecture, Roadmap & Budget
+            </h2>
+            <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
+              Schedule a confidential discovery session with our senior solution architects in Doha to get technical feasibility, cost estimation, and sprint delivery timelines.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center gap-4 w-full lg:w-auto shrink-0 relative z-10">
+            <Link
+              href="/contact"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#00C265] hover:bg-[#00a857] text-white px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-[0_4px_20px_rgba(0,194,101,0.25)] hover:shadow-[0_8px_30px_rgba(0,194,101,0.4)]"
+            >
+              Request Scoping Call <LuArrowRight size={15} />
+            </Link>
+            
+            <a
+              href="https://wa.me/97431175515"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-gray-700 hover:border-[#00C265] bg-white/5 hover:bg-white/10 text-white px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all"
+            >
+              <FaWhatsapp className="text-[#25D366]" size={16} /> WhatsApp Us
+            </a>
           </div>
         </div>
       </section>

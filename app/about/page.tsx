@@ -2,7 +2,12 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { LuArrowRight, LuCode } from 'react-icons/lu';
+import { 
+  LuArrowRight, LuCode, LuTarget, LuEye, LuCompass, LuCheck,
+  LuShieldCheck, LuZap, LuClock, LuTrendingUp, LuBuilding2, 
+  LuLandmark, LuHeartPulse, LuTruck, LuShoppingCart, LuCpu, 
+  LuSparkles, LuAward, LuCalendar, LuMapPin
+} from 'react-icons/lu';
 import { FaUsers, FaRocket, FaBullseye, FaChartLine, FaCheckCircle, FaSearch, FaPencilAlt, FaCode } from 'react-icons/fa';
 import AboutCTASection from '../../components/AboutCTASection';
 
@@ -30,7 +35,7 @@ export default function AboutPage() {
             <span className="text-[#00C265] text-xs font-bold tracking-[0.2em] uppercase mb-4 block">
               ABOUT US
             </span>
-            <h1 className="text-white text-4xl md:text-[48px] lg:text-[56px] font-bold leading-[1.1] mb-6">
+            <h1 className="text-white text-3xl sm:text-4xl lg:text-[44px] font-bold leading-tight mb-6">
               Two Teams. One Vision for<br />
               <span className="text-[#00C265]">web application development Qatar</span>
             </h1>
@@ -64,7 +69,131 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 2. OUR PARTNERSHIP */}
+      {/* 2. OUR MISSION & VISION */}
+      <section className="w-full py-20 lg:py-24 px-6 sm:px-10 bg-[#f8fbf9] border-t border-b border-gray-100 relative overflow-hidden">
+        {/* Subtle Background Ambient Glows */}
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#00C265]/5 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#00C265]/4 rounded-full blur-[120px] pointer-events-none" />
+
+        <div className="max-w-[1400px] mx-auto relative z-10">
+          
+          {/* Section Header */}
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00C265]/10 border border-[#00C265]/20 text-[#00C265] text-xs font-bold tracking-widest uppercase mb-4">
+              <LuCompass size={15} />
+              <span>PURPOSE & DIRECTION</span>
+            </div>
+            <h2 className="text-[#040f1a] text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight mb-4">
+              Our Mission & <span className="text-[#00C265]">Strategic Vision</span>
+            </h2>
+            <p className="text-gray-600 text-base sm:text-lg leading-relaxed">
+              Empowering enterprises across Qatar and the GCC with cutting-edge software engineering, driving digital transformation aligned with Qatar National Vision 2030.
+            </p>
+          </div>
+
+          {/* Mission & Vision 2-Column Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 mb-14">
+            
+            {/* Card 1: Our Mission */}
+            <div className="bg-white rounded-2xl p-8 sm:p-10 lg:p-12 border border-gray-100 shadow-[0_10px_35px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(0,194,101,0.12)] hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden flex flex-col justify-between group">
+              <div className="absolute top-0 right-0 w-36 h-36 bg-[#00C265]/5 rounded-bl-[100px] pointer-events-none transition-all duration-300 group-hover:scale-110 group-hover:bg-[#00C265]/10" />
+              
+              <div>
+                <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#00C265] to-[#009b50] text-white flex items-center justify-center mb-6 shadow-md shadow-[#00C265]/25">
+                  <LuTarget size={32} />
+                </div>
+                
+                <span className="text-[#00C265] text-xs font-bold uppercase tracking-widest block mb-2">
+                  OUR MISSION
+                </span>
+                
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#040f1a] mb-4 leading-snug">
+                  Deliver High-Impact Digital Solutions That Fuel Business Growth
+                </h3>
+                
+                <p className="text-gray-600 text-[15px] sm:text-[16px] leading-relaxed mb-8">
+                  To craft scalable, reliable, and secure software applications, custom ERPs, and cloud systems that solve complex business challenges, streamline corporate operations, and unlock exponential value for our clients in Qatar.
+                </p>
+
+                <div className="space-y-3.5 pt-6 border-t border-gray-100">
+                  {[
+                    "Architecting robust enterprise software & custom cloud systems",
+                    "Driving measurable ROI through intuitive UX & high performance",
+                    "Guaranteeing transparent agile workflows with on-time milestones",
+                    "Delivering reliable 24/7 post-launch technical support & security"
+                  ].map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-3">
+                      <div className="w-5 h-5 rounded-full bg-[#00C265]/10 text-[#00C265] flex items-center justify-center shrink-0 mt-0.5">
+                        <LuCheck size={13} strokeWidth={3} />
+                      </div>
+                      <span className="text-gray-700 text-sm font-medium leading-normal">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Card 2: Our Vision */}
+            <div className="bg-[#040f1a] rounded-2xl p-8 sm:p-10 lg:p-12 border border-gray-800 shadow-[0_10px_35px_rgba(0,0,0,0.2)] hover:shadow-[0_20px_50px_rgba(0,194,101,0.18)] hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden flex flex-col justify-between group">
+              <div className="absolute top-0 right-0 w-36 h-36 bg-[#00C265]/10 rounded-bl-[100px] pointer-events-none transition-all duration-300 group-hover:scale-110 group-hover:bg-[#00C265]/15" />
+              <div className="absolute bottom-0 right-1/3 w-64 h-64 bg-[#00C265]/5 rounded-full blur-[100px] pointer-events-none" />
+
+              <div className="relative z-10">
+                <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#00C265] to-[#007a3e] text-white flex items-center justify-center mb-6 shadow-md shadow-[#00C265]/30">
+                  <LuEye size={32} />
+                </div>
+                
+                <span className="text-[#00C265] text-xs font-bold uppercase tracking-widest block mb-2">
+                  OUR VISION
+                </span>
+                
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-4 leading-snug">
+                  Pioneer Qatar’s Premier Tech Ecosystem for Qatar Vision 2030
+                </h3>
+                
+                <p className="text-gray-300 text-[15px] sm:text-[16px] leading-relaxed mb-8">
+                  To be recognized across the GCC and internationally as Qatar’s most trusted technology partner, accelerating the region’s knowledge-based economy through next-generation AI, cloud innovation, and world-class digital products.
+                </p>
+
+                <div className="space-y-3.5 pt-6 border-t border-gray-800">
+                  {[
+                    "Empowering Qatar National Vision 2030 digital infrastructure",
+                    "Leading the GCC in AI-driven enterprise automation & analytics",
+                    "Cultivating world-class engineering standards and ethical tech",
+                    "Building enduring client partnerships based on trust & excellence"
+                  ].map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-3">
+                      <div className="w-5 h-5 rounded-full bg-[#00C265]/20 text-[#00C265] flex items-center justify-center shrink-0 mt-0.5">
+                        <LuCheck size={13} strokeWidth={3} />
+                      </div>
+                      <span className="text-gray-300 text-sm font-medium leading-normal">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Bottom Core Values Bar */}
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-gray-100 shadow-sm grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            {[
+              { title: "Innovation", desc: "Pushing technical boundaries with modern tech stacks" },
+              { title: "Client First", desc: "Deep dedication to tangible business results & ROI" },
+              { title: "Integrity", desc: "Transparent collaboration & reliable execution" },
+              { title: "Excellence", desc: "Zero-compromise on code quality & cloud security" },
+            ].map((val, idx) => (
+              <div key={idx} className="flex flex-col items-center">
+                <span className="text-[#00C265] text-xl font-bold mb-1">{val.title}</span>
+                <span className="text-gray-500 text-xs sm:text-[13px] leading-relaxed max-w-[200px]">{val.desc}</span>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 3. OUR PARTNERSHIP */}
       <section className="w-full py-20 px-6 sm:px-10 bg-white text-center border-t border-gray-100">
         <div className="max-w-[1200px] mx-auto">
           
@@ -239,7 +368,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. HOW WE WORK TOGETHER */}
+      {/* 5. HOW WE WORK TOGETHER */}
       <section className="w-full py-24 px-6 sm:px-10 bg-white border-t border-gray-100">
         <div className="max-w-[1200px] mx-auto">
           <div className="text-center mb-16">
@@ -341,10 +470,79 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 6. OUR PARTNERSHIP IN NUMBERS */}
-      <section className="w-full py-12 px-6 sm:px-10 bg-white border-b border-gray-100">
+      {/* 8. WHY CHOOSE WNCODERS IN QATAR */}
+      <section className="w-full py-16 lg:py-20 px-6 sm:px-10 bg-white border-t border-gray-100 relative">
+        <div className="max-w-[1360px] mx-auto">
+          
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#00C265]/10 border border-[#00C265]/20 text-[#00C265] text-xs font-bold tracking-widest uppercase mb-3">
+              <LuAward size={14} />
+              <span>THE WNCODERS ADVANTAGE</span>
+            </div>
+            <h2 className="text-[#040f1a] text-2xl sm:text-3xl lg:text-[34px] font-extrabold leading-tight mb-3">
+              Why Leading Brands in Qatar <span className="text-[#00C265]">Choose Us</span>
+            </h2>
+            <p className="text-gray-600 text-[14.5px] sm:text-[15.5px] leading-relaxed max-w-2xl mx-auto">
+              We combine deep Doha local market mastery with international engineering standards to deliver measurable business advantage.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
+            {[
+              {
+                icon: <LuMapPin size={24} />,
+                title: "Local Doha HQ Presence",
+                desc: "Registered headquarters in Central Complex, B Ring Road. Direct in-person collaboration, zero timezone friction, and local support.",
+                badge: "Qatar-Based"
+              },
+              {
+                icon: <LuShieldCheck size={24} />,
+                title: "GCC Data Sovereignty",
+                desc: "Enterprise-grade cybersecurity, OWASP compliance, and local cloud hosting (AWS / Azure Qatar) adhering to regional data laws.",
+                badge: "Bank-Grade Security"
+              },
+              {
+                icon: <LuZap size={24} />,
+                title: "High-Velocity Agile Sprints",
+                desc: "Two-week release cycles with live staging environments, automated CI/CD pipelines, and rigorous QA for rapid time-to-market.",
+                badge: "2x Faster Go-Live"
+              },
+              {
+                icon: <LuClock size={24} />,
+                title: "Dedicated 24/7 Qatar SLA",
+                desc: "Proactive cloud monitoring, performance optimization, and SLA-backed emergency support to ensure 99.99% uptime.",
+                badge: "24/7 SLA Support"
+              }
+            ].map((adv, idx) => (
+              <div 
+                key={idx}
+                className="p-8 rounded-none bg-white border border-gray-100 shadow-[0_4px_24px_rgba(0,0,0,0.07)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.13)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="w-13 h-13 rounded-none bg-[#00C265]/10 text-[#00C265] flex items-center justify-center mb-6 group-hover:bg-[#00C265] group-hover:text-white transition-all duration-300 shadow-sm">
+                    {adv.icon}
+                  </div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#00C265] block mb-2">
+                    {adv.badge}
+                  </span>
+                  <h3 className="text-xl font-bold text-[#040f1a] mb-3 group-hover:text-[#00C265] transition-colors">
+                    {adv.title}
+                  </h3>
+                  <p className="text-gray-600 text-[13.5px] leading-relaxed">
+                    {adv.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 9. OUR PARTNERSHIP IN NUMBERS */}
+      <section className="w-full pt-4 pb-12 px-6 sm:px-10 bg-white border-b border-gray-100">
         <div className="max-w-[1200px] mx-auto text-center">
-          <div className="flex items-center justify-center gap-2 mb-10">
+          <div className="flex items-center justify-center gap-2 mb-8">
             <div className="w-1.5 h-1.5 rounded-full bg-[#00C265]"></div>
             <span className="text-[#00C265] text-xs font-bold tracking-[0.2em] uppercase">
               OUR PARTNERSHIP IN NUMBERS
@@ -370,7 +568,92 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 7. CTA SECTION */}
+      {/* 10. INDUSTRIES WE EMPOWER IN QATAR */}
+      <section className="w-full py-16 lg:py-20 px-6 sm:px-10 bg-[#f8fbf9] border-t border-gray-100 relative">
+        <div className="max-w-[1360px] mx-auto">
+          
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#00C265]/10 border border-[#00C265]/20 text-[#00C265] text-xs font-bold tracking-widest uppercase mb-3">
+              <LuBuilding2 size={14} />
+              <span>INDUSTRY EXPERTISE</span>
+            </div>
+            <h2 className="text-[#040f1a] text-2xl sm:text-3xl lg:text-[34px] font-extrabold leading-tight mb-3">
+              Industries We Empower in <span className="text-[#00C265]">Qatar</span>
+            </h2>
+            <p className="text-gray-600 text-[14.5px] sm:text-[15.5px] leading-relaxed max-w-2xl mx-auto">
+              Specialized domain engineering delivering mission-critical applications across Qatar’s key economic sectors.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {[
+              {
+                icon: <LuLandmark size={24} />,
+                title: "Government & Public Sector",
+                desc: "Civic portals, e-governance solutions, bilingual Arabic/English citizen portals, and automated digital document workflows.",
+                tags: ["E-Gov Portals", "Data Security", "Arabic Localization"]
+              },
+              {
+                icon: <LuShieldCheck size={24} />,
+                title: "Banking, FinTech & Payments",
+                desc: "Qatar Central Bank compliant payment architectures, QPay integrations, AML/KYC workflows, and automated financial accounting.",
+                tags: ["QPay Gateway", "PCI-DSS", "KYC Automated"]
+              },
+              {
+                icon: <LuBuilding2 size={24} />,
+                title: "Real Estate & Construction",
+                desc: "Comprehensive property ERPs, tenant lease management, smart building dashboards, and contractor project tracking systems.",
+                tags: ["Property ERP", "Tenant Portals", "Asset Management"]
+              },
+              {
+                icon: <LuHeartPulse size={24} />,
+                title: "Healthcare & MedTech",
+                desc: "Digital clinic management, telemedicine consultation platforms, electronic health records (EHR), and patient appointment scheduling.",
+                tags: ["MOPH Compliant", "Telemedicine", "EHR Systems"]
+              },
+              {
+                icon: <LuTruck size={24} />,
+                title: "Logistics & Supply Chain",
+                desc: "Automated warehouse inventory management, real-time fleet GPS tracking, dispatch optimization, and GCC customs clearance tools.",
+                tags: ["Fleet Telematics", "Route Optimization", "WMS"]
+              },
+              {
+                icon: <LuShoppingCart size={24} />,
+                title: "Retail & E-Commerce",
+                desc: "High-conversion multi-vendor marketplaces, POS synchronizations, custom loyalty programs, and high-speed mobile shopping apps.",
+                tags: ["Next.js Commerce", "POS Sync", "Omnichannel"]
+              }
+            ].map((ind, idx) => (
+              <div 
+                key={idx}
+                className="p-8 rounded-none bg-white border border-gray-100 shadow-[0_4px_24px_rgba(0,0,0,0.07)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.13)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-none bg-[#00C265]/10 text-[#00C265] flex items-center justify-center mb-5 group-hover:bg-[#00C265] group-hover:text-white transition-all duration-300 shadow-sm">
+                    {ind.icon}
+                  </div>
+                  <h3 className="text-xl font-bold text-[#040f1a] mb-2.5 group-hover:text-[#00C265] transition-colors">
+                    {ind.title}
+                  </h3>
+                  <p className="text-gray-600 text-[14px] leading-relaxed mb-6">
+                    {ind.desc}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-100">
+                  {ind.tags.map((tag, tIdx) => (
+                    <span key={tIdx} className="text-[11px] font-semibold text-gray-500 bg-gray-50 px-2.5 py-1 rounded-none border border-gray-100">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 11. CTA SECTION */}
       <section className="w-full bg-[#040f1a] relative overflow-hidden py-24 px-6 sm:px-10 border-t border-gray-800">
         <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#00C265]/10 rounded-full blur-[120px] pointer-events-none" />
         <div className="max-w-[1200px] mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-[48%_52%] gap-8 lg:gap-12 items-center">

@@ -122,55 +122,71 @@ export default function Testimonials() {
 
   // Use dynamic reviews if available, else fallback to dummy
   const displayReviews = reviews.length > 0 ? reviews : dummyTestimonials;
+  // Ensure enough copies for a seamless, continuous infinite forward auto-scroll
+  const marqueeReviews = [...displayReviews, ...displayReviews, ...displayReviews, ...displayReviews];
 
   return (
-    <section className="w-full bg-[#f8f9fa] pt-24 pb-6 border-t border-gray-200 overflow-hidden relative">
+    <section id="testimonials" className="w-full bg-[#f8f9fa] pt-8 sm:pt-10 pb-12 sm:pb-16 border-t border-gray-200 overflow-hidden relative">
+      <style dangerouslySetInnerHTML={{__html: `
+        @keyframes testimonial-marquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .animate-testimonial-marquee {
+          display: flex;
+          width: max-content;
+          animation: testimonial-marquee 120s linear infinite;
+        }
+        .animate-testimonial-marquee:hover {
+          animation-play-state: paused;
+        }
+      `}} />
 
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 mb-12 sm:mb-16 relative flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
-        <div className="text-left">
-          <span className="text-[#00C265] text-sm font-bold tracking-[0.15em] uppercase mb-4 block">
+      <div className="max-w-[1480px] mx-auto px-6 sm:px-8 mb-8 sm:mb-10 relative flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
+        <div className="text-left reveal-left">
+          <span className="text-[#00C265] text-sm font-bold tracking-[0.15em] uppercase mb-2 sm:mb-3 block">
             Testimonials
           </span>
-          <h2 className="text-[#040f1a] text-4xl md:text-[40px] font-bold">
+          <h2 className="text-[#040f1a] text-3xl sm:text-4xl md:text-[40px] font-bold">
             What Our Clients Say
           </h2>
         </div>
         
-        {/* Write a Review Button */}
+        {/* Write a Review Button with expanded width */}
         <button 
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center gap-2 bg-gradient-to-r from-[#00C265] to-[#009b50] text-white px-7 py-3.5 rounded font-bold shadow-lg shadow-[#00C265]/30 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#00C265]/40 transition-all duration-300 shrink-0"
+          className="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#00C265] to-[#009b50] text-white px-8 sm:px-10 py-3 sm:py-3.5 min-w-[200px] sm:min-w-[230px] rounded-lg font-bold text-[15px] shadow-lg shadow-[#00C265]/30 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#00C265]/40 transition-all duration-300 shrink-0 reveal-right"
         >
           <FaPen size={14} />
-          Write a Review
+          <span>Write a Review</span>
         </button>
       </div>
 
 
-      <div className="w-full relative">
+      <div className="w-full relative overflow-hidden py-2">
         {/* Left and Right Gradient Masks */}
         <div className="absolute top-0 left-0 w-16 md:w-48 h-full bg-gradient-to-r from-[#f8f9fa] to-transparent z-10 pointer-events-none"></div>
         <div className="absolute top-0 right-0 w-16 md:w-48 h-full bg-gradient-to-l from-[#f8f9fa] to-transparent z-10 pointer-events-none"></div>
 
-        <div className="flex gap-6 py-4 px-6 overflow-x-auto hide-scrollbar snap-x snap-mandatory">
-          {displayReviews.map((testimonial, index) => (
-            <div key={index} className="w-[350px] md:w-[400px] shrink-0 snap-center bg-white p-8 md:p-10 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-gray-100 relative group hover:shadow-[0_10px_40px_rgba(0,0,0,0.08)] hover:-translate-y-2 transition-all duration-300">
+        <div className="animate-testimonial-marquee flex gap-6 px-4">
+          {marqueeReviews.map((testimonial, index) => (
+            <div key={`testimonial-${index}`} className="w-[340px] sm:w-[380px] md:w-[430px] shrink-0 bg-white p-7 sm:p-8 md:p-10 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.14)] border border-gray-100 relative group hover:-translate-y-2 transition-all duration-300">
               <FaQuoteRight className="absolute top-8 right-10 text-gray-100 text-5xl group-hover:text-[#00C265]/10 transition-colors duration-300" />
               <div className="flex gap-1 mb-6 relative z-10">
                 {[...Array(5)].map((_, i) => (
                   <FaStar key={i} className={i < (testimonial.rating || 5) ? "text-[#00C265]" : "text-gray-300"} size={18} />
                 ))}
               </div>
-              <p className="text-gray-600 text-[16px] italic leading-relaxed mb-10 relative z-10 min-h-[90px]">
+              <p className="text-gray-600 text-[15px] sm:text-[16px] italic leading-relaxed mb-8 sm:mb-10 relative z-10 min-h-[90px]">
                 "{testimonial.text}"
               </p>
               <div className="flex items-center gap-4 relative z-10">
-                <div className="w-14 h-14 bg-gradient-to-br from-[#00C265] to-[#009b50] rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-[#00C265]/30">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-[#00C265] to-[#009b50] rounded-none flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-md">
                   {testimonial.initial}
                 </div>
                 <div>
-                  <h4 className="text-[#040f1a] font-bold text-[17px]">{testimonial.name}</h4>
-                  <p className="text-gray-500 text-sm font-medium">{testimonial.role}</p>
+                  <h4 className="text-[#040f1a] font-bold text-[16px] sm:text-[17px]">{testimonial.name}</h4>
+                  <p className="text-gray-500 text-xs sm:text-sm font-medium">{testimonial.role}</p>
                 </div>
               </div>
             </div>

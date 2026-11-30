@@ -2,23 +2,44 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { LuChevronRight, LuHeadphones, LuShieldCheck, LuMapPin, LuPhone, LuMail, LuClock, LuSend, LuBuilding, LuLifeBuoy, LuBriefcase, LuGlobe, LuPlus, LuMinus, LuPhoneCall, LuFileText, LuRocket, LuArrowRight } from 'react-icons/lu';
+import { 
+  LuMapPin, LuPhone, LuMail, LuClock, LuSend, LuBuilding, 
+  LuGlobe, LuPlus, LuMinus, LuPhoneCall, LuFileText, LuRocket, 
+  LuArrowRight, LuShieldCheck, LuHeadphones, LuCircleCheck, 
+  LuBriefcase, LuLifeBuoy, LuCheck
+} from 'react-icons/lu';
+import { FaWhatsapp } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 
+const serviceOptions = [
+  'Web Development',
+  'Mobile App Development',
+  'Cloud & DevOps',
+  'Enterprise ERP',
+  'UI/UX Design',
+  'AI & Automation'
+];
+
 export default function ContactPage() {
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  const [selectedService, setSelectedService] = useState('Web Development');
 
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    subject: '',
+    subject: 'Web Development',
     message: ''
   });
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSelectService = (service: string) => {
+    setSelectedService(service);
+    setFormData({ ...formData, subject: service });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -32,7 +53,7 @@ export default function ContactPage() {
         name: formData.name,
         email: formData.email,
         phoneNumber: formData.phone || 'Not Provided',
-        subject: formData.subject,
+        subject: formData.subject || selectedService,
         message: formData.message
       };
 
@@ -44,7 +65,7 @@ export default function ContactPage() {
 
       if (response.ok) {
         toast.success("Thank you! Your message has been sent successfully.");
-        setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', phone: '', subject: selectedService, message: '' });
       } else {
         const errorData = await response.json();
         toast.error(errorData.error || 'Something went wrong. Please try again.');
@@ -58,57 +79,80 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f9fafb]">
+    <main className="min-h-screen bg-[#f8f9fa] font-sans">
       
       {/* 1. HERO SECTION */}
-      <section className="w-full bg-[#040f1a] pt-10 pb-16 md:pt-16 md:pb-32 relative overflow-hidden">
-        {/* Background Subtle Gradient/Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#00C265] rounded-full opacity-[0.05] blur-[120px] pointer-events-none"></div>
+      <section className="w-full bg-[#040f1a] pt-12 pb-20 md:pt-16 md:pb-28 px-6 sm:px-8 relative overflow-hidden text-white">
+        {/* Background Ambient Glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#00C265]/10 rounded-full blur-[140px] pointer-events-none"></div>
 
-        <div className="max-w-[1200px] mx-auto px-6 sm:px-10 relative z-10 md:mt-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div className="max-w-[1480px] mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
             
             {/* Left Content */}
             <div>
+              <div className="flex items-center gap-2 mb-4">
+                <span className="text-[#00C265] text-[13px] font-bold tracking-[0.15em] uppercase">
+                  GET IN TOUCH
+                </span>
+                <div className="flex gap-[2px]">
+                   <div className="w-1.5 h-1.5 bg-[#00C265] rotate-45"></div>
+                   <div className="w-1.5 h-1.5 bg-[#00C265] rotate-45"></div>
+                </div>
+              </div>
 
-              <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
-                Contact <span className="text-[#00C265]">Us</span>
+              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-white mb-4 leading-tight max-w-2xl">
+                Let's Architect Your Next <br className="hidden sm:block" />
+                <span className="text-[#00C265]">Digital Product in Qatar</span>
               </h1>
-              <p className="text-gray-300 text-lg md:text-xl leading-relaxed mb-8 max-w-lg">
-                We're here to help and answer any question you might have. We look forward to hearing from you.
+              
+              <p className="text-gray-400 text-[15px] sm:text-[16px] leading-relaxed mb-8 max-w-xl">
+                Have a custom software, mobile application, or cloud engineering challenge? Our Doha-based solution architects are ready to evaluate your requirements and scope your delivery roadmap.
               </p>
 
-              {/* Features */}
-              <div className="flex flex-col gap-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full border border-gray-700 bg-gray-800/50 flex items-center justify-center shrink-0 text-[#00C265]">
-                    <LuHeadphones size={24} />
+              {/* Trust Indicators */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-[620px]">
+                <div className="flex items-center gap-2.5 border border-gray-800 p-3 bg-white/5">
+                  <div className="w-8 h-8 bg-[#00C265]/10 flex items-center justify-center text-[#00C265] shrink-0">
+                    <LuHeadphones size={16} />
                   </div>
                   <div>
-                    <h4 className="text-white font-bold text-[16px] mb-1">Quick Response</h4>
-                    <p className="text-gray-400 text-[15px]">We aim to respond within 24 hours</p>
+                    <h4 className="text-white font-bold text-xs uppercase tracking-wider">Sub-24h SLA</h4>
+                    <p className="text-gray-400 text-[11px]">Guaranteed fast response</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full border border-gray-700 bg-gray-800/50 flex items-center justify-center shrink-0 text-[#00C265]">
-                    <LuShieldCheck size={24} />
+
+                <div className="flex items-center gap-2.5 border border-gray-800 p-3 bg-white/5">
+                  <div className="w-8 h-8 bg-[#00C265]/10 flex items-center justify-center text-[#00C265] shrink-0">
+                    <LuShieldCheck size={16} />
                   </div>
                   <div>
-                    <h4 className="text-white font-bold text-[16px] mb-1">Expert Support</h4>
-                    <p className="text-gray-400 text-[15px]">Our team is ready to assist you</p>
+                    <h4 className="text-white font-bold text-xs uppercase tracking-wider">100% NDA</h4>
+                    <p className="text-gray-400 text-[11px]">Strict IP protection</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2.5 border border-gray-800 p-3 bg-white/5">
+                  <div className="w-8 h-8 bg-[#00C265]/10 flex items-center justify-center text-[#00C265] shrink-0">
+                    <LuRocket size={16} />
+                  </div>
+                  <div>
+                    <h4 className="text-white font-bold text-xs uppercase tracking-wider">Direct Access</h4>
+                    <p className="text-gray-400 text-[11px]">Talk with senior leads</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right Image */}
-            <div className="relative h-[280px] lg:h-[360px] w-full flex justify-center lg:justify-end items-center mt-8 lg:mt-0">
-               <div className="relative w-full max-w-[420px] h-full">
+            {/* Right Graphic */}
+            <div className="relative h-[280px] lg:h-[380px] w-full flex justify-center lg:justify-end items-center">
+               <div className="relative w-full max-w-[440px] h-full">
                  <Image 
                    src="/wncoders-contact-support.png" 
                    fill 
-                   className="object-contain drop-shadow-[0_20px_50px_rgba(0,194,101,0.2)] animate-[bounce_4s_infinite]" 
-                   alt="Contact Us Envelope" 
+                   className="object-contain drop-shadow-[0_20px_50px_rgba(0,194,101,0.25)]" 
+                   alt="Contact Support" 
+                   priority
                    unoptimized 
                  />
                </div>
@@ -118,102 +162,238 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* 2. CONTACT INFO CARDS */}
-      <section className="w-full -mt-16 md:-mt-24 relative z-20">
-         <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* 2. CONTACT INFO CARDS (Aligned with Navbar width) */}
+      <section className="w-full -mt-10 sm:-mt-14 relative z-20 px-6 sm:px-8">
+         <div className="max-w-[1480px] mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                
                {/* Location Card */}
-               <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-center justify-start text-center gap-4 hover:shadow-md transition-shadow h-full">
-                  <div className="w-12 h-12 rounded-full bg-[#f0fdf4] flex items-center justify-center shrink-0 text-[#00C265]">
-                     <LuMapPin size={22} />
+               <div className="bg-white border border-gray-200/80 p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_32px_rgba(0,194,101,0.08)] hover:border-[#00C265] transition-all duration-300 flex flex-col justify-between group">
+                  <div>
+                    <div className="w-11 h-11 bg-[#00C265]/10 flex items-center justify-center text-[#00C265] mb-4 group-hover:scale-105 transition-transform">
+                       <LuMapPin size={22} />
+                    </div>
+                    <h3 className="text-[#040f1a] font-bold text-base mb-2 group-hover:text-[#00C265] transition-colors">
+                      Doha HQ Office
+                    </h3>
+                    <p className="text-gray-500 text-[13px] leading-relaxed mb-4">
+                       4th Floor, Office 405, Room 09, Central Complex, Near Doha Municipality, B Ring Rd, Doha, Qatar
+                    </p>
                   </div>
-                  <div className="flex flex-col items-center">
-                     <h4 className="text-[#040f1a] font-bold text-[15px] mb-1.5">Our Location</h4>
-                     <p className="text-gray-500 text-sm leading-relaxed">
-                        4th Floor, Office 405, Room 09,<br/>Central Complex, Near Doha Municipality,<br/>B Ring Rd, Doha, Qatar
-                     </p>
-                  </div>
+                  <a 
+                    href="https://www.google.com/maps/search/?api=1&query=Central+Complex,+Near+Doha+Municipality,+B+Ring+Rd,+Doha,+Qatar" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold text-[#00C265] inline-flex items-center gap-1 hover:underline pt-2 border-t border-gray-100"
+                  >
+                    View on Google Maps &rarr;
+                  </a>
                </div>
 
                {/* Call Us Card */}
-               <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-center justify-start text-center gap-4 hover:shadow-md transition-shadow h-full">
-                  <div className="w-12 h-12 rounded-full bg-[#f0fdf4] flex items-center justify-center shrink-0 text-[#00C265]">
-                     <LuPhone size={22} />
+               <div className="bg-white border border-gray-200/80 p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_32px_rgba(0,194,101,0.08)] hover:border-[#00C265] transition-all duration-300 flex flex-col justify-between group">
+                  <div>
+                    <div className="w-11 h-11 bg-[#00C265]/10 flex items-center justify-center text-[#00C265] mb-4 group-hover:scale-105 transition-transform">
+                       <LuPhone size={22} />
+                    </div>
+                    <h3 className="text-[#040f1a] font-bold text-base mb-2 group-hover:text-[#00C265] transition-colors">
+                      Call Support
+                    </h3>
+                    <p className="text-gray-500 text-[13px] leading-relaxed mb-4">
+                      Direct hotline for technical consultation and immediate scoping calls:
+                    </p>
                   </div>
-                  <div className="flex flex-col items-center">
-                     <h4 className="text-[#040f1a] font-bold text-[15px] mb-1.5">Call Us</h4>
-                     <p className="text-gray-500 text-sm leading-relaxed flex flex-col gap-1">
-                        <a href="tel:+97431175515" className="hover:text-[#00C265] transition-colors">+974 31175515</a>
-                        <a href="tel:+97431171127" className="hover:text-[#00C265] transition-colors">+974 31171127</a>
-                     </p>
+                  <div className="flex flex-col gap-1 pt-2 border-t border-gray-100">
+                    <a href="tel:+97431175515" className="text-xs font-bold text-gray-800 hover:text-[#00C265] transition-colors">
+                      +974 31175515 (Main Hotline)
+                    </a>
                   </div>
                </div>
 
                {/* Email Us Card */}
-               <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-center justify-start text-center gap-4 hover:shadow-md transition-shadow h-full">
-                  <div className="w-12 h-12 rounded-full bg-[#f0fdf4] flex items-center justify-center shrink-0 text-[#00C265]">
-                     <LuMail size={22} />
+               <div className="bg-white border border-gray-200/80 p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_32px_rgba(0,194,101,0.08)] hover:border-[#00C265] transition-all duration-300 flex flex-col justify-between group">
+                  <div>
+                    <div className="w-11 h-11 bg-[#00C265]/10 flex items-center justify-center text-[#00C265] mb-4 group-hover:scale-105 transition-transform">
+                       <LuMail size={22} />
+                    </div>
+                    <h3 className="text-[#040f1a] font-bold text-base mb-2 group-hover:text-[#00C265] transition-colors">
+                      Official Email
+                    </h3>
+                    <p className="text-gray-500 text-[13px] leading-relaxed mb-4">
+                      Send RFP documents, project scopes, or business inquiries:
+                    </p>
                   </div>
-                  <div className="flex flex-col items-center">
-                     <h4 className="text-[#040f1a] font-bold text-[15px] mb-1.5">Email Us</h4>
-                     <p className="text-gray-500 text-sm leading-relaxed flex flex-col gap-1">
-                        <a href="mailto:info@worknestconnect.com" className="hover:text-[#00C265] transition-colors">info@worknestconnect.com</a>
-                     </p>
+                  <div className="flex flex-col gap-1 pt-2 border-t border-gray-100">
+                    <a href="mailto:info@wncoders.com" className="text-xs font-bold text-gray-800 hover:text-[#00C265] transition-colors">
+                      info@wncoders.com
+                    </a>
                   </div>
                </div>
 
                {/* Working Hours Card */}
-               <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-center justify-start text-center gap-4 hover:shadow-md transition-shadow h-full">
-                  <div className="w-12 h-12 rounded-full bg-[#f0fdf4] flex items-center justify-center shrink-0 text-[#00C265]">
-                     <LuClock size={22} />
+               <div className="bg-white border border-gray-200/80 p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_32px_rgba(0,194,101,0.08)] hover:border-[#00C265] transition-all duration-300 flex flex-col justify-between group">
+                  <div>
+                    <div className="w-11 h-11 bg-[#00C265]/10 flex items-center justify-center text-[#00C265] mb-4 group-hover:scale-105 transition-transform">
+                       <LuClock size={22} />
+                    </div>
+                    <h3 className="text-[#040f1a] font-bold text-base mb-2 group-hover:text-[#00C265] transition-colors">
+                      Business Hours
+                    </h3>
+                    <p className="text-gray-500 text-[13px] leading-relaxed mb-4">
+                      Sat – Thu: 9:00 AM – 6:00 PM (Doha Time)<br />
+                      Friday: Dedicated 24/7 client SLA coverage
+                    </p>
                   </div>
-                  <div className="flex flex-col items-center">
-                     <h4 className="text-[#040f1a] font-bold text-[15px] mb-1.5">Working Hours</h4>
-                     <p className="text-gray-500 text-sm leading-relaxed">
-                        Sun - Thu: 9:00 AM - 6:00 PM<br/>Fri - Sat: Closed
-                     </p>
-                  </div>
+                  <span className="text-xs font-bold text-emerald-600 inline-flex items-center gap-1 pt-2 border-t border-gray-100">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Open for Inquiries
+                  </span>
                </div>
 
             </div>
          </div>
       </section>
 
-      {/* 3. MAIN FORM & MAP SECTION */}
-      <section className="w-full py-20">
-         <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      {/* 3. MAIN FORM & LOCATION SECTION */}
+      <section className="w-full py-16 sm:py-20 px-6 sm:px-8">
+         <div className="max-w-[1480px] mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                
-               {/* Left: Contact Form */}
-               <div className="bg-white rounded-3xl p-8 lg:p-10 shadow-sm border border-gray-100">
-                  <h2 className="text-2xl font-bold text-[#040f1a] mb-3">Send Us A Message</h2>
-                  <p className="text-gray-500 text-sm mb-8">Fill out the form and our team will get back to you as soon as possible.</p>
+               {/* Left: Contact Form (7 Cols) */}
+               <div className="lg:col-span-7 bg-white border border-gray-200/80 p-8 sm:p-10 shadow-[0_4px_24px_rgba(0,0,0,0.06)]">
+                  <div className="mb-8">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="text-[#00C265] text-xs font-bold tracking-[0.15em] uppercase">
+                        SUBMIT INQUIRY
+                      </span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#040f1a] mb-2 leading-tight">
+                      Send Us A Detailed Project Message
+                    </h2>
+                    <p className="text-gray-500 text-sm leading-relaxed">
+                      Share your goals, timeline, and tech requirements. We guarantee a detailed response within 24 business hours.
+                    </p>
+                  </div>
+
+                  {/* Service Selection Tags */}
+                  <div className="mb-6">
+                    <label className="text-xs font-bold text-gray-700 uppercase tracking-wider block mb-2.5">
+                      Service You Are Interested In:
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                      {serviceOptions.map((serv) => (
+                        <button
+                          key={serv}
+                          type="button"
+                          onClick={() => handleSelectService(serv)}
+                          className={`px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                            selectedService === serv
+                              ? 'bg-[#00C265] text-white shadow-sm'
+                              : 'bg-[#f8f9fa] border border-gray-200 text-gray-700 hover:border-[#00C265] hover:text-[#00C265]'
+                          }`}
+                        >
+                          {serv}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                   
-                  <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
-                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <input name="name" value={formData.name} onChange={handleChange} type="text" placeholder="Your Name" className="w-full px-5 py-4 rounded-xl text-sm font-medium text-gray-900 outline-none placeholder-gray-500 bg-gray-50 border border-gray-300 focus:border-[#00C265] focus:bg-white transition-colors" required />
-                        <input name="email" value={formData.email} onChange={handleChange} type="email" placeholder="Your Email" className="w-full px-5 py-4 rounded-xl text-sm font-medium text-gray-900 outline-none placeholder-gray-500 bg-gray-50 border border-gray-300 focus:border-[#00C265] focus:bg-white transition-colors" required />
+                  <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-xs font-semibold text-gray-600 block mb-1">Your Full Name *</label>
+                          <input 
+                            name="name" 
+                            value={formData.name} 
+                            onChange={handleChange} 
+                            type="text" 
+                            placeholder="e.g. Nasser Al-Kuwari" 
+                            className="w-full px-4 py-3 bg-[#f8f9fa] border border-gray-200 text-sm font-medium text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#00C265] focus:bg-white transition-all rounded-none" 
+                            required 
+                          />
+                        </div>
+                        <div>
+                          <label className="text-xs font-semibold text-gray-600 block mb-1">Your Corporate Email *</label>
+                          <input 
+                            name="email" 
+                            value={formData.email} 
+                            onChange={handleChange} 
+                            type="email" 
+                            placeholder="e.g. nasser@enterprise.qa" 
+                            className="w-full px-4 py-3 bg-[#f8f9fa] border border-gray-200 text-sm font-medium text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#00C265] focus:bg-white transition-all rounded-none" 
+                            required 
+                          />
+                        </div>
                      </div>
-                     <input name="phone" value={formData.phone} onChange={handleChange} type="tel" placeholder="Phone Number" className="w-full px-5 py-4 rounded-xl text-sm font-medium text-gray-900 outline-none placeholder-gray-500 bg-gray-50 border border-gray-300 focus:border-[#00C265] focus:bg-white transition-colors" required />
-                     <input name="subject" value={formData.subject} onChange={handleChange} type="text" placeholder="Subject" className="w-full px-5 py-4 rounded-xl text-sm font-medium text-gray-900 outline-none placeholder-gray-500 bg-gray-50 border border-gray-300 focus:border-[#00C265] focus:bg-white transition-colors" required />
-                     <textarea name="message" value={formData.message} onChange={handleChange} placeholder="Your Message" rows={6} className="w-full px-5 py-4 rounded-xl text-sm font-medium text-gray-900 outline-none placeholder-gray-500 bg-gray-50 border border-gray-300 focus:border-[#00C265] focus:bg-white transition-colors resize-none" required></textarea>
+
+                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-xs font-semibold text-gray-600 block mb-1">Phone / WhatsApp Number</label>
+                          <input 
+                            name="phone" 
+                            value={formData.phone} 
+                            onChange={handleChange} 
+                            type="tel" 
+                            placeholder="e.g. +974 31175515" 
+                            className="w-full px-4 py-3 bg-[#f8f9fa] border border-gray-200 text-sm font-medium text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#00C265] focus:bg-white transition-all rounded-none" 
+                          />
+                        </div>
+                        <div>
+                          <label className="text-xs font-semibold text-gray-600 block mb-1">Project Scope / Subject</label>
+                          <input 
+                            name="subject" 
+                            value={formData.subject} 
+                            onChange={handleChange} 
+                            type="text" 
+                            placeholder="e.g. Custom Mobile App & Cloud Backend" 
+                            className="w-full px-4 py-3 bg-[#f8f9fa] border border-gray-200 text-sm font-medium text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#00C265] focus:bg-white transition-all rounded-none" 
+                            required 
+                          />
+                        </div>
+                     </div>
+
+                     <div>
+                        <label className="text-xs font-semibold text-gray-600 block mb-1">Project Details & Requirements *</label>
+                        <textarea 
+                          name="message" 
+                          value={formData.message} 
+                          onChange={handleChange} 
+                          placeholder="Tell us about your project goals, timeline, expected features, or current tech challenges..." 
+                          rows={5} 
+                          className="w-full px-4 py-3 bg-[#f8f9fa] border border-gray-200 text-sm font-medium text-gray-900 outline-none placeholder:text-gray-400 focus:border-[#00C265] focus:bg-white transition-all resize-none rounded-none" 
+                          required
+                        ></textarea>
+                     </div>
                      
-                     <button type="submit" disabled={loading} className="bg-[#00C265] hover:bg-[#00a355] text-white py-4 px-8 rounded-xl font-bold text-sm transition-colors shadow-lg shadow-[#00C265]/20 flex items-center justify-center gap-2 w-max mt-2 disabled:opacity-70">
-                        <LuSend size={16} /> {loading ? 'Sending...' : 'Send Message'}
-                     </button>
+                     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                        <button 
+                          type="submit" 
+                          disabled={loading} 
+                          className="w-full sm:w-auto bg-[#00C265] hover:bg-[#00a355] text-white py-3.5 px-8 font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-[0_4px_20px_rgba(0,194,101,0.25)] hover:shadow-[0_8px_30px_rgba(0,194,101,0.4)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 rounded-none"
+                        >
+                           <LuSend size={15} /> {loading ? 'Sending Message...' : 'Send Inquiry Now'}
+                        </button>
+                        
+                        <span className="text-xs text-gray-500">
+                          We respect your privacy. Zero spam guaranteed.
+                        </span>
+                     </div>
                   </form>
                </div>
 
-               {/* Right: Map & Office Info */}
-               <div className="flex flex-col">
-                  <h2 className="text-2xl font-bold text-[#040f1a] mb-6">Our Location</h2>
-                  
-                  {/* Map Box */}
-                  <div className="w-full h-[520px] bg-gray-200 rounded-3xl overflow-hidden shadow-sm border border-gray-100 relative">
-                     {/* Dummy Map Image placeholder since we don't have an API key */}
-                     <div className="absolute inset-0 bg-[#e5e7eb] flex items-center justify-center">
-                        {/* We use a static dummy iframe to simulate a map */}
+               {/* Right: Map & Direct Quick Connect (5 Cols) */}
+               <div className="lg:col-span-5 flex flex-col gap-6">
+                  {/* Google Map Box */}
+                  <div className="bg-white border border-gray-200/80 p-6 shadow-[0_4px_24px_rgba(0,0,0,0.06)] flex flex-col">
+                     <div className="flex items-center justify-between mb-4">
+                        <h3 className="text-base font-bold text-[#040f1a] flex items-center gap-2">
+                          <LuMapPin className="text-[#00C265]" size={18} /> Our Doha Central Location
+                        </h3>
+                        <span className="text-[11px] font-bold text-[#00C265] uppercase tracking-wider">
+                          Doha, Qatar
+                        </span>
+                     </div>
+                     
+                     <div className="w-full h-[280px] bg-gray-100 border border-gray-200 relative overflow-hidden">
                         <iframe 
                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115408.0679758151!2d51.448066599999995!3d25.2854473!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45c534ffdce87f%3A0x44d9319f787d4b14!2sDoha%2C%20Qatar!5e0!3m2!1sen!2s!4v1692120000000!5m2!1sen!2s" 
                            width="100%" 
@@ -222,17 +402,44 @@ export default function ContactPage() {
                            allowFullScreen={false} 
                            loading="lazy" 
                            referrerPolicy="no-referrer-when-downgrade"
-                           className="opacity-100 transition-opacity"
+                           className="w-full h-full"
                         ></iframe>
-                        {/* Custom Marker overlay */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-xl shadow-xl p-4 flex items-center gap-3 w-[280px]">
-                           <div className="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center text-red-500 shrink-0">
-                              <LuMapPin size={20} />
-                           </div>
-                           <div className="text-[11px] text-gray-600 font-medium leading-relaxed">
-                              4th Floor, Office 405, Room 09, Central Complex, Near Doha Municipality, B Ring Rd, Doha, Qatar
-                           </div>
-                        </div>
+                     </div>
+
+                     <div className="pt-4 mt-4 border-t border-gray-100 flex items-start gap-3 text-xs text-gray-600 leading-relaxed">
+                        <LuBuilding size={18} className="text-[#00C265] shrink-0 mt-0.5" />
+                        <span>Central Complex, Office 405, B Ring Rd, Near Doha Municipality, Doha, Qatar</span>
+                     </div>
+                  </div>
+
+                  {/* Fast WhatsApp Connect Card */}
+                  <div className="bg-[#040f1a] border border-gray-800 p-7 text-white shadow-md relative overflow-hidden">
+                     <div className="absolute top-0 right-0 w-32 h-32 bg-[#00C265]/10 rounded-full blur-[40px] pointer-events-none"></div>
+                     <span className="text-[#00C265] text-xs font-bold uppercase tracking-wider block mb-1">
+                       PREFER INSTANT CHAT?
+                     </span>
+                     <h3 className="text-xl font-bold text-white mb-2 leading-snug">
+                       Message Our Solution Architects on WhatsApp
+                     </h3>
+                     <p className="text-gray-400 text-xs leading-relaxed mb-5">
+                       Get instantaneous feasibility feedback, schedule an in-person meeting in Doha, or ask quick technical questions.
+                     </p>
+                     
+                     <div className="flex flex-col sm:flex-row gap-3">
+                        <a 
+                          href="https://wa.me/97431175515" 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebd59] text-white py-3 px-5 text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+                        >
+                           <FaWhatsapp size={16} /> Open WhatsApp Chat
+                        </a>
+                        <a 
+                          href="tel:+97431175515" 
+                          className="inline-flex items-center justify-center gap-2 border border-gray-700 hover:border-[#00C265] bg-white/5 hover:bg-white/10 text-white py-3 px-5 text-xs font-bold uppercase tracking-wider transition-colors"
+                        >
+                           <LuPhone size={14} /> Call Now
+                        </a>
                      </div>
                   </div>
 
@@ -243,89 +450,147 @@ export default function ContactPage() {
       </section>
 
       {/* 4. CONTACT DEPARTMENTS SECTION */}
-      <section className="w-full py-16 bg-white border-t border-gray-100">
-         <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
+      <section className="w-full py-16 sm:py-20 bg-[#f8fafc] border-t border-gray-100 px-6 sm:px-8">
+         <div className="max-w-[1480px] mx-auto">
             <div className="text-center mb-12">
-               <h2 className="text-3xl font-bold text-[#040f1a] mb-4">Contact the Right Team</h2>
-               <p className="text-gray-500 max-w-2xl mx-auto">Get in touch with the specific department to get your queries resolved faster.</p>
+               <div className="flex items-center justify-center gap-2 mb-3">
+                 <span className="text-[#00C265] text-[13px] font-bold tracking-[0.15em] uppercase">
+                   DIRECT CONTACT
+                 </span>
+                 <div className="flex gap-[2px]">
+                    <div className="w-1.5 h-1.5 bg-[#00C265] rotate-45"></div>
+                    <div className="w-1.5 h-1.5 bg-[#00C265] rotate-45"></div>
+                 </div>
+               </div>
+
+               <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#040f1a] mb-3 text-center leading-tight max-w-2xl mx-auto">
+                 Connect Directly with the <br className="hidden sm:block" />
+                 <span className="text-[#00C265]">Right Department for Faster Resolution</span>
+               </h2>
+               <p className="text-gray-500 max-w-2xl mx-auto text-[14px] sm:text-[15px] leading-relaxed">
+                 Reach the specialized division dedicated to your specific technical or commercial requirements.
+               </p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
                {/* Sales */}
-               <div className="bg-[#f9fafb] p-8 rounded-2xl border border-gray-100 text-center hover:shadow-md transition-shadow">
-                  <div className="w-14 h-14 rounded-full bg-[#f0fdf4] text-[#00C265] flex items-center justify-center mx-auto mb-4">
-                     <LuBriefcase size={26} />
+               <div className="bg-white p-8 border border-gray-200/80 hover:border-[#00C265] hover:shadow-[0_12px_32px_rgba(0,194,101,0.08)] transition-all duration-300 flex flex-col justify-between group">
+                  <div>
+                    <div className="w-12 h-12 bg-[#00C265]/10 text-[#00C265] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                       <LuBriefcase size={24} />
+                    </div>
+                    <h3 className="text-lg font-bold text-[#040f1a] mb-2 group-hover:text-[#00C265] transition-colors">
+                      Sales & New Business
+                    </h3>
+                    <p className="text-gray-500 text-[13px] leading-relaxed mb-6">
+                      For new software builds, mobile app scoping, RFPs, and enterprise transformation partnerships.
+                    </p>
                   </div>
-                  <h3 className="text-xl font-bold text-[#040f1a] mb-2">Sales & Partnerships</h3>
-                  <p className="text-gray-500 text-sm mb-4">Interested in our services? Let's talk about how we can help your business grow.</p>
-                  <a href="mailto:sales@worknestconnect.com" className="text-[#00C265] font-bold hover:underline">sales@worknestconnect.com</a>
+                  <a 
+                    href="mailto:info@wncoders.com" 
+                    className="text-xs font-bold text-[#00C265] hover:underline pt-4 border-t border-gray-100 flex items-center justify-between"
+                  >
+                    <span>info@wncoders.com</span> &rarr;
+                  </a>
                </div>
 
                {/* Support */}
-               <div className="bg-[#f9fafb] p-8 rounded-2xl border border-gray-100 text-center hover:shadow-md transition-shadow">
-                  <div className="w-14 h-14 rounded-full bg-[#f0fdf4] text-[#00C265] flex items-center justify-center mx-auto mb-4">
-                     <LuLifeBuoy size={26} />
+               <div className="bg-white p-8 border border-gray-200/80 hover:border-[#00C265] hover:shadow-[0_12px_32px_rgba(0,194,101,0.08)] transition-all duration-300 flex flex-col justify-between group">
+                  <div>
+                    <div className="w-12 h-12 bg-[#00C265]/10 text-[#00C265] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                       <LuLifeBuoy size={24} />
+                    </div>
+                    <h3 className="text-lg font-bold text-[#040f1a] mb-2 group-hover:text-[#00C265] transition-colors">
+                      Technical SLA & Support
+                    </h3>
+                    <p className="text-gray-500 text-[13px] leading-relaxed mb-6">
+                      Existing clients with active maintenance agreements can access emergency support and bug triage.
+                    </p>
                   </div>
-                  <h3 className="text-xl font-bold text-[#040f1a] mb-2">Technical Support</h3>
-                  <p className="text-gray-500 text-sm mb-4">Already a customer? Our dedicated support team is here to help you 24/7.</p>
-                  <a href="mailto:support@worknestconnect.com" className="text-[#00C265] font-bold hover:underline">support@worknestconnect.com</a>
+                  <a 
+                    href="mailto:info@wncoders.com" 
+                    className="text-xs font-bold text-[#00C265] hover:underline pt-4 border-t border-gray-100 flex items-center justify-between"
+                  >
+                    <span>info@wncoders.com</span> &rarr;
+                  </a>
                </div>
 
-               {/* Press */}
-               <div className="bg-[#f9fafb] p-8 rounded-2xl border border-gray-100 text-center hover:shadow-md transition-shadow">
-                  <div className="w-14 h-14 rounded-full bg-[#f0fdf4] text-[#00C265] flex items-center justify-center mx-auto mb-4">
-                     <LuGlobe size={26} />
+               {/* Careers */}
+               <div className="bg-white p-8 border border-gray-200/80 hover:border-[#00C265] hover:shadow-[0_12px_32px_rgba(0,194,101,0.08)] transition-all duration-300 flex flex-col justify-between group">
+                  <div>
+                    <div className="w-12 h-12 bg-[#00C265]/10 text-[#00C265] flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                       <LuGlobe size={24} />
+                    </div>
+                    <h3 className="text-lg font-bold text-[#040f1a] mb-2 group-hover:text-[#00C265] transition-colors">
+                      General & Careers
+                    </h3>
+                    <p className="text-gray-500 text-[13px] leading-relaxed mb-6">
+                      Inquiries regarding joining our engineering squad in Doha, media inquiries, or general questions.
+                    </p>
                   </div>
-                  <h3 className="text-xl font-bold text-[#040f1a] mb-2">Press & Media</h3>
-                  <p className="text-gray-500 text-sm mb-4">For media inquiries, interviews, or press resources, please contact our PR team.</p>
-                  <a href="mailto:media@worknestconnect.com" className="text-[#00C265] font-bold hover:underline">media@worknestconnect.com</a>
+                  <a 
+                    href="mailto:info@wncoders.com" 
+                    className="text-xs font-bold text-[#00C265] hover:underline pt-4 border-t border-gray-100 flex items-center justify-between"
+                  >
+                    <span>info@wncoders.com</span> &rarr;
+                  </a>
                </div>
             </div>
          </div>
       </section>
 
-      {/* 5. FAQ SECTION & HOW WE WORK */}
-      <section className="w-full py-20 bg-[#f9fafb]">
-         <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
+      {/* 5. FAQ SECTION & PROJECT ONBOARDING ROADMAP */}
+      <section className="w-full py-16 sm:py-20 bg-white border-t border-gray-100 px-6 sm:px-8">
+         <div className="max-w-[1480px] mx-auto">
             
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
                
                {/* Left: FAQs */}
                <div className="flex flex-col gap-4">
-                  <div className="mb-6">
-                     <h2 className="text-3xl font-bold text-[#040f1a] mb-4">Frequently Asked Questions</h2>
-                     <p className="text-gray-500">Quick answers to common questions about working with us.</p>
+                  <div className="mb-4">
+                     <div className="flex items-center gap-2 mb-2">
+                       <span className="text-[#00C265] text-xs font-bold tracking-[0.15em] uppercase">
+                         QUESTIONS & ANSWERS
+                       </span>
+                     </div>
+                     <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-[#040f1a] mb-2 leading-tight">
+                       Frequently Asked Questions
+                     </h2>
+                     <p className="text-gray-500 text-sm leading-relaxed">
+                       Common answers regarding timelines, scoping, contracts, and communication models.
+                     </p>
                   </div>
+
                   {[
                      {
-                        q: "How long does it take to get a response?",
-                        a: "We strive to respond to all inquiries within 24 hours during business days. For urgent technical support, our existing clients have access to a dedicated 24/7 hotline."
+                        q: "How fast will our team receive an initial proposal?",
+                        a: "We respond to all inbound requests within 24 business hours. Following an initial 30-minute discovery call, we deliver a formal technical scope and architecture roadmap within 48 to 72 hours."
                      },
                      {
-                        q: "Do you offer custom software development?",
-                        a: "Yes, we specialize in building custom, scalable software solutions tailored specifically to your business needs, from enterprise web apps to mobile applications."
+                        q: "Do you sign Non-Disclosure Agreements (NDAs)?",
+                        a: "Yes, absolutely. We treat intellectual property and business strategy with paramount confidentiality. We are happy to execute standard bilateral NDAs prior to in-depth technical scoping."
                      },
                      {
-                        q: "Can I schedule a meeting at your office?",
-                        a: "Absolutely! We welcome clients to our Doha office. Please fill out the contact form or call us in advance to schedule a meeting with the appropriate team."
+                        q: "Can we schedule an in-person meeting at your Doha office?",
+                        a: "Yes! Our headquarters is centrally located on B Ring Road in Doha. We frequently host prospective clients and technical leaders for whiteboarding and architecture sessions."
                      },
                      {
-                        q: "What is your typical project engagement model?",
-                        a: "We offer flexible engagement models including Dedicated Teams, Time & Material, and Fixed Price contracts, depending on the scope and requirements of your project."
+                        q: "What engagement contracts do you offer?",
+                        a: "We offer three proven engagement models: Dedicated Engineering Squads (monthly sprint velocity), Milestone-Driven Fixed Price (for well-defined scopes), and Staff Augmentation."
                      }
                   ].map((faq, idx) => (
-                     <div key={idx} className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+                     <div key={idx} className="bg-[#f8f9fa] border border-gray-200 transition-all">
                         <button 
                            onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                           className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none hover:bg-gray-50 transition-colors"
+                           className="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none hover:bg-gray-100/70 transition-colors cursor-pointer"
                         >
-                           <span className="font-bold text-[#040f1a] pr-4">{faq.q}</span>
-                           <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center shrink-0 text-[#00C265]">
-                              {activeFaq === idx ? <LuMinus size={16} /> : <LuPlus size={16} />}
+                           <span className="font-bold text-[#040f1a] text-sm pr-4">{faq.q}</span>
+                           <div className="w-7 h-7 bg-white border border-gray-200 flex items-center justify-center shrink-0 text-[#00C265]">
+                              {activeFaq === idx ? <LuMinus size={15} /> : <LuPlus size={15} />}
                            </div>
                         </button>
                         {activeFaq === idx && (
-                           <div className="px-6 pb-5 text-gray-500 text-sm leading-relaxed border-t border-gray-50 pt-4">
+                           <div className="px-6 pb-5 text-gray-600 text-[13px] leading-relaxed border-t border-gray-200/60 pt-3 bg-white">
                               {faq.a}
                            </div>
                         )}
@@ -333,45 +598,71 @@ export default function ContactPage() {
                   ))}
                </div>
 
-               {/* Right: How We Work Timeline */}
-               <div className="bg-white rounded-[2rem] p-10 lg:p-12 border border-gray-100 shadow-sm relative overflow-hidden h-full">
-                  <h3 className="text-2xl font-bold text-[#040f1a] mb-8">What Happens Next?</h3>
+               {/* Right: What Happens Next Timeline */}
+               <div className="bg-[#f8f9fa] border border-gray-200 p-8 sm:p-10 relative flex flex-col justify-between">
+                  <div className="mb-6">
+                    <span className="text-[#00C265] text-xs font-bold tracking-[0.15em] uppercase block mb-1">
+                      ENGAGEMENT ROADMAP
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#040f1a] mb-2 leading-tight">
+                      What Happens After You Contact Us?
+                    </h3>
+                    <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">
+                      Our structured, transparent onboarding process ensures clarity at every milestone:
+                    </p>
+                  </div>
                   
-                  <div className="relative border-l-2 border-gray-100 ml-5 flex flex-col gap-10 pb-4">
+                  <div className="relative border-l-2 border-[#00C265]/30 ml-4 flex flex-col gap-8 pb-4">
                      
                      {/* Step 1 */}
-                     <div className="relative pl-10">
-                        <div className="absolute -left-[21px] top-0 w-10 h-10 rounded-full bg-white border-2 border-[#00C265] flex items-center justify-center text-[#00C265] shadow-sm">
-                           <LuPhoneCall size={18} />
+                     <div className="relative pl-8">
+                        <div className="absolute -left-[17px] top-0 w-8 h-8 bg-white border-2 border-[#00C265] flex items-center justify-center text-[#00C265] text-xs font-bold">
+                           01
                         </div>
-                        <h4 className="text-lg font-bold text-[#040f1a] mb-2 pt-1">1. Discovery Call</h4>
-                        <p className="text-gray-500 text-sm leading-relaxed">
-                           Our team will reach out to understand your core requirements, business goals, and project scope.
+                        <h4 className="text-base font-bold text-[#040f1a] mb-1">
+                          Discovery & Feasibility Call
+                        </h4>
+                        <p className="text-gray-600 text-xs leading-relaxed">
+                           Our senior technical lead connects with you to clarify functional requirements, performance targets, and business timelines.
                         </p>
                      </div>
 
                      {/* Step 2 */}
-                     <div className="relative pl-10">
-                        <div className="absolute -left-[21px] top-0 w-10 h-10 rounded-full bg-white border-2 border-[#00C265] flex items-center justify-center text-[#00C265] shadow-sm">
-                           <LuFileText size={18} />
+                     <div className="relative pl-8">
+                        <div className="absolute -left-[17px] top-0 w-8 h-8 bg-white border-2 border-[#00C265] flex items-center justify-center text-[#00C265] text-xs font-bold">
+                           02
                         </div>
-                        <h4 className="text-lg font-bold text-[#040f1a] mb-2 pt-1">2. Action Plan & Proposal</h4>
-                        <p className="text-gray-500 text-sm leading-relaxed">
-                           We'll craft a detailed proposal including technical architecture, timeline, and cost breakdown.
+                        <h4 className="text-base font-bold text-[#040f1a] mb-1">
+                          Architecture Scope & Proposal
+                        </h4>
+                        <p className="text-gray-600 text-xs leading-relaxed">
+                           We deliver a detailed technical roadmap with system diagrams, milestone estimates, team composition, and guaranteed delivery budgets.
                         </p>
                      </div>
 
                      {/* Step 3 */}
-                     <div className="relative pl-10">
-                        <div className="absolute -left-[21px] top-0 w-10 h-10 rounded-full bg-[#00C265] border-2 border-[#00C265] flex items-center justify-center text-white shadow-lg shadow-[#00C265]/30">
-                           <LuRocket size={18} />
+                     <div className="relative pl-8">
+                        <div className="absolute -left-[17px] top-0 w-8 h-8 bg-[#00C265] border-2 border-[#00C265] flex items-center justify-center text-white text-xs font-bold shadow-md shadow-[#00C265]/30">
+                           03
                         </div>
-                        <h4 className="text-lg font-bold text-[#040f1a] mb-2 pt-1">3. Project Kickoff</h4>
-                        <p className="text-gray-500 text-sm leading-relaxed">
-                           Once approved, our dedicated team begins development and keeps you updated at every sprint.
+                        <h4 className="text-base font-bold text-[#040f1a] mb-1">
+                          Sprint Kickoff & Agile Delivery
+                        </h4>
+                        <p className="text-gray-600 text-xs leading-relaxed">
+                           Upon signing, our squad provisions the project repository, CI/CD pipelines, and invites you to private Slack/Teams channels with weekly sprint demos.
                         </p>
                      </div>
 
+                  </div>
+
+                  <div className="mt-6 pt-5 border-t border-gray-200 flex items-center justify-between">
+                     <span className="text-xs text-gray-500 font-medium">Ready to start?</span>
+                     <a 
+                       href="tel:+97431175515" 
+                       className="text-xs font-bold text-[#00C265] hover:underline flex items-center gap-1"
+                     >
+                       Call +974 31175515 <LuArrowRight size={13} />
+                     </a>
                   </div>
                </div>
 
@@ -382,5 +673,3 @@ export default function ContactPage() {
     </main>
   );
 }
-
-
