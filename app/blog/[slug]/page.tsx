@@ -103,6 +103,18 @@ export default function SingleBlogPage({ params }: { params: Promise<{ slug: str
     return new Date(dateString).toLocaleDateString('en-US', options);
   };
 
+  const getBlogImageUrl = (url?: string, fallback: string = '/blog/react_code.png') => {
+    if (!url) return fallback;
+    const backendUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') || 'http://localhost:5000';
+    const uploadsMatch = url.match(/^(?:https?:\/\/[^\/]+)?(\/uploads\/.+)$/i);
+    if (uploadsMatch) {
+      return `${backendUrl}${uploadsMatch[1]}`;
+    }
+    if (url.startsWith('http')) return url;
+    if (url.startsWith('/')) return url;
+    return `${backendUrl}/uploads/${url}`;
+  };
+
   const shareToPlatform = (platform: string) => {
     if (typeof window === 'undefined' || !post) return;
     
@@ -220,7 +232,7 @@ export default function SingleBlogPage({ params }: { params: Promise<{ slug: str
              {/* Featured Image */}
              <div className="relative w-full h-[300px] md:h-[450px] lg:h-[550px] overflow-hidden mb-12 bg-[#040f1a] shadow-md">
                 <Image 
-                  src={post.image && post.image.startsWith('http') ? post.image : (post.image ? `http://localhost:5000${post.image}` : '/image copy 2.png')} 
+                  src={getBlogImageUrl(post.image, '/image copy 2.png')} 
                   fill 
                   className="object-cover" 
                   alt={post.title} 
@@ -331,7 +343,7 @@ export default function SingleBlogPage({ params }: { params: Promise<{ slug: str
                       <Link href={`/blog/${p.slug}`} key={i} className="flex items-center gap-4 group cursor-pointer">
                          <div className="relative w-20 h-20 overflow-hidden shrink-0 bg-[#040f1a]">
                            <Image 
-                            src={p.image && p.image.startsWith('http') ? p.image : (p.image ? `http://localhost:5000${p.image}` : '/blog/react_code.png')} 
+                            src={getBlogImageUrl(p.image, '/blog/react_code.png')} 
                             fill 
                             className="object-cover group-hover:scale-110 transition-transform duration-500" 
                             alt={p.title} 

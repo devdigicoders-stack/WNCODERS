@@ -55,9 +55,12 @@ export default function Portfolio({ categoryFilter, roundedNone = false, limit =
 
   const getImageUrl = (url?: string) => {
     if (!url) return "/wncoders-innovative-software-projects.png";
-    if (url.startsWith('http')) return url;
     const backendUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') || 'http://localhost:5000';
-    if (url.startsWith('/uploads')) return `${backendUrl}${url}`;
+    const uploadsMatch = url.match(/^(?:https?:\/\/[^\/]+)?(\/uploads\/.+)$/i);
+    if (uploadsMatch) {
+      return `${backendUrl}${uploadsMatch[1]}`;
+    }
+    if (url.startsWith('http')) return url;
     if (url.startsWith('/')) return url;
     return `${backendUrl}/uploads/${url}`;
   };

@@ -32,6 +32,18 @@ export default function BlogSection() {
     return new Date(dateString).toLocaleDateString(undefined, options);
   };
 
+  const getBlogImageUrl = (url?: string) => {
+    if (!url) return "/blog/react_code.png";
+    const backendUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') || 'http://localhost:5000';
+    const uploadsMatch = url.match(/^(?:https?:\/\/[^\/]+)?(\/uploads\/.+)$/i);
+    if (uploadsMatch) {
+      return `${backendUrl}${uploadsMatch[1]}`;
+    }
+    if (url.startsWith('http')) return url;
+    if (url.startsWith('/')) return url;
+    return `${backendUrl}/uploads/${url}`;
+  };
+
   return (
     <section className="w-full bg-[#f8f9fa] pt-10 sm:pt-12 pb-12 sm:pb-14 px-6 sm:px-10 lg:px-20 border-t border-gray-200">
       <div className="max-w-[1400px] mx-auto">
@@ -70,7 +82,7 @@ export default function BlogSection() {
               <Link href={`/blog/${item.slug}`} key={item._id || index} className={`${index % 2 === 0 ? 'reveal-left' : 'reveal-right'} delay-${((index % 3) + 1) * 100} bg-white border border-gray-100 rounded-none overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.08)] flex flex-col group block transition-all hover:shadow-[0_14px_36px_rgba(0,0,0,0.14)] hover:-translate-y-1`}>
                 <div className="relative w-full h-[260px] bg-[#040f1a] overflow-hidden rounded-none">
                   <Image
-                    src={item.image && item.image.startsWith('http') ? item.image : (item.image ? (item.image.startsWith('/uploads') ? `http://localhost:5000${item.image}` : item.image) : '/blog/react_code.png')}
+                    src={getBlogImageUrl(item.image)}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     alt={item.title}

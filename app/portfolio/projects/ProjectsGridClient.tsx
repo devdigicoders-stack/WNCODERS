@@ -24,6 +24,18 @@ export default function ProjectsGridClient({ projects }: ProjectsGridClientProps
   const [activeCategory, setActiveCategory] = useState('All');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const getImageUrl = (url?: string) => {
+    if (!url) return "/wncoders-innovative-software-projects.png";
+    const backendUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') || 'http://localhost:5000';
+    const uploadsMatch = url.match(/^(?:https?:\/\/[^\/]+)?(\/uploads\/.+)$/i);
+    if (uploadsMatch) {
+      return `${backendUrl}${uploadsMatch[1]}`;
+    }
+    if (url.startsWith('http')) return url;
+    if (url.startsWith('/')) return url;
+    return `${backendUrl}/uploads/${url}`;
+  };
+
   const filteredProjects = activeCategory === 'All'
     ? projects
     : projects.filter(p => {
@@ -78,7 +90,7 @@ export default function ProjectsGridClient({ projects }: ProjectsGridClientProps
               {/* Mockup Preview Image Container (Clean Uncut Frame) */}
               <div className="w-full h-[210px] sm:h-[225px] overflow-hidden bg-slate-50 border border-gray-100 relative flex items-center justify-center p-2">
                 <Image
-                  src={project.image || "/wncoders-innovative-software-projects.png"}
+                  src={getImageUrl(project.image)}
                   alt={project.title || "Project Mockup"}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
