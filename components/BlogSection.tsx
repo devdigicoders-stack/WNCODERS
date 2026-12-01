@@ -80,11 +80,11 @@ export default function BlogSection() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {blogs.map((item, index) => (
               <Link href={`/blog/${item.slug}`} key={item._id || index} className={`${index % 2 === 0 ? 'reveal-left' : 'reveal-right'} delay-${((index % 3) + 1) * 100} bg-white border border-gray-100 rounded-none overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.08)] flex flex-col group block transition-all hover:shadow-[0_14px_36px_rgba(0,0,0,0.14)] hover:-translate-y-1`}>
-                <div className="relative w-full h-[260px] bg-[#040f1a] overflow-hidden rounded-none">
+                <div className="relative w-full aspect-video bg-slate-50 overflow-hidden rounded-none border-b border-gray-100">
                   <Image
                     src={getBlogImageUrl(item.image)}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-contain object-center group-hover:scale-105 transition-transform duration-500"
                     alt={item.title}
                     unoptimized
                   />

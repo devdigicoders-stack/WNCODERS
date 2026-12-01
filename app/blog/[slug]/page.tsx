@@ -230,11 +230,13 @@ export default function SingleBlogPage({ params }: { params: Promise<{ slug: str
           </div>
 
              {/* Featured Image */}
-             <div className="relative w-full h-[300px] md:h-[450px] lg:h-[550px] overflow-hidden mb-12 bg-[#040f1a] shadow-md">
+             <div className="relative w-full overflow-hidden mb-12 bg-slate-50 border border-gray-100 shadow-md">
                 <Image 
                   src={getBlogImageUrl(post.image, '/image copy 2.png')} 
-                  fill 
-                  className="object-cover" 
+                  width={1600}
+                  height={900}
+                  sizes="(max-width: 1024px) 100vw, 70vw"
+                  className="w-full h-auto max-h-[600px] object-contain mx-auto block" 
                   alt={post.title} 
                   unoptimized 
                 />

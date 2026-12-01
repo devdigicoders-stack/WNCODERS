@@ -16,6 +16,18 @@ export default function TeamPage() {
   const [teamMembers, setTeamMembers] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
+  const getTeamImageUrl = (url?: string) => {
+    if (!url) return "/wncoders-expert-development-team.png";
+    const backendUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') || 'http://localhost:5000';
+    const uploadsMatch = url.match(/^(?:https?:\/\/[^\/]+)?(\/uploads\/.+)$/i);
+    if (uploadsMatch) {
+      return `${backendUrl}${uploadsMatch[1]}`;
+    }
+    if (url.startsWith('http')) return url;
+    if (url.startsWith('/')) return url;
+    return `${backendUrl}/uploads/${url}`;
+  };
+
   useEffect(() => {
     const fetchTeamMembers = async () => {
       try {
@@ -156,7 +168,7 @@ export default function TeamPage() {
                 <div key={index} className="bg-white border border-gray-200/80 rounded-none overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_36px_rgba(0,194,101,0.08)] hover:border-[#00C265] transition-all duration-300 group hover:-translate-y-1 flex flex-col">
                   <div className="h-[320px] sm:h-[280px] w-full bg-[#040f1a] relative overflow-hidden">
                     <Image 
-                      src={leader.imageUrl || "/wncoders-expert-development-team.png"} 
+                      src={getTeamImageUrl(leader.imageUrl)} 
                       alt={leader.name} 
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"

@@ -90,6 +90,18 @@ const defaultTeamMembers: TeamMemberItem[] = [
 export default function OurTeam() {
   const [team, setTeam] = useState<TeamMemberItem[]>(defaultTeamMembers);
 
+  const getTeamImageUrl = (url?: string) => {
+    if (!url) return "/wncoders-expert-development-team.png";
+    const backendUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') || 'http://localhost:5000';
+    const uploadsMatch = url.match(/^(?:https?:\/\/[^\/]+)?(\/uploads\/.+)$/i);
+    if (uploadsMatch) {
+      return `${backendUrl}${uploadsMatch[1]}`;
+    }
+    if (url.startsWith('http')) return url;
+    if (url.startsWith('/')) return url;
+    return `${backendUrl}/uploads/${url}`;
+  };
+
   useEffect(() => {
     const fetchTeam = async () => {
       try {
@@ -98,16 +110,9 @@ export default function OurTeam() {
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) {
-            const backendUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, '') || 'http://localhost:5000';
             const mapped = data.map((item: any) => ({
               ...item,
-              imageUrl: item.imageUrl?.startsWith('http')
-                ? item.imageUrl
-                : item.imageUrl?.startsWith('/uploads')
-                ? `${backendUrl}${item.imageUrl}`
-                : item.imageUrl?.startsWith('/')
-                ? item.imageUrl
-                : `${backendUrl}/uploads/${item.imageUrl}`
+              imageUrl: getTeamImageUrl(item.imageUrl),
             }));
             // Merge with defaults if fewer than 5 members so marquee scrolls smoothly
             if (mapped.length < 5) {
@@ -179,6 +184,7 @@ export default function OurTeam() {
                   priority={idx < 4}
                   loading={idx < 4 ? "eager" : "lazy"}
                   className="object-cover object-top group-hover:scale-105 transition-transform duration-500 will-change-transform"
+                  unoptimized
                 />
                 
                 {/* Category Pill Tag on top-right */}
