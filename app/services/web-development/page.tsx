@@ -33,6 +33,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import DemoModal from '../../../components/DemoModal';
 import Portfolio from '../../../components/Portfolio';
 import TechStack from '../../../components/TechStack';
+import ServiceOfferingGrid from '../../../components/ServiceOfferingGrid';
 
 export default function WebDevelopment() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -42,33 +43,33 @@ export default function WebDevelopment() {
     {
       title: 'Custom Website Development',
       desc: 'We build custom websites tailored to your business needs and goals.',
-      icon: <LuMonitor size={32} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.24.49.jpeg',
     },
     {
       title: 'E-Commerce Solutions',
       desc: 'Secure, scalable, and user-friendly e-commerce websites that drive sales.',
-      icon: <LuShoppingBag size={32} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.25.44.jpeg',
     },
     {
       title: 'Responsive Design',
       desc: 'Fully responsive websites that look and work perfectly on all devices.',
-      icon: <LuSmartphone size={32} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.27.12.jpeg',
     },
     {
       title: 'Performance Optimization',
       desc: 'We optimize websites for speed, SEO, and overall performance.',
-      icon: <LuGauge size={32} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.27.25.jpeg',
     },
     {
       title: 'Secure & Scalable Applications',
       desc: 'We build secure and scalable web applications that grow with your business.',
-      icon: <LuShieldCheck size={32} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.28.31.jpeg',
     },
     {
       title: 'CMS Development',
       desc: "WordPress, Custom CMS, or any platform you prefer - we've got you covered.",
-      icon: <LuCode size={32} />
-    }
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.29.01.jpeg',
+    },
   ];
 
   const processSteps = [
@@ -149,17 +150,11 @@ export default function WebDevelopment() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {offerings.map((offer, idx) => (
-              <div key={idx} className="bg-white rounded-none p-8 border border-gray-100 shadow-[0_4px_24px_rgba(0,0,0,0.07)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.13)] hover:-translate-y-1.5 transition-all duration-300 text-center flex flex-col items-center group">
-                <div className="w-16 h-16 rounded-none bg-gray-50 flex items-center justify-center text-[#00C265] mb-6 group-hover:bg-[#00C265]/10 transition-colors shadow-sm">
-                  {offer.icon}
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-3">{offer.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{offer.desc}</p>
-              </div>
-            ))}
-          </div>
+          <ServiceOfferingGrid
+            offerings={offerings}
+            badgeLabel="Web Solution"
+            onSelect={() => setIsModalOpen(true)}
+          />
         </div>
       </section>
 

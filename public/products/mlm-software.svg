@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <filter id="mShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#040f1a" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="#ffffff"/>
+  <ellipse cx="400" cy="485" rx="290" ry="52" fill="#f1f5f9"/>
+
+  <!-- Tree Connecting Lines -->
+  <path d="M400 185 L400 225 M400 225 L235 225 L235 260 M400 225 L565 225 L565 260" stroke="#00C265" stroke-width="3" fill="none"/>
+  <path d="M235 320 L235 348 M235 348 L155 348 L155 375 M235 348 L315 348 L315 375" stroke="#cbd5e1" stroke-width="2.5" fill="none"/>
+  <path d="M565 320 L565 348 M565 348 L485 348 L485 375 M565 348 L645 348 L645 375" stroke="#cbd5e1" stroke-width="2.5" fill="none"/>
+
+  <!-- Top Leader Node -->
+  <g filter="url(#mShadow)">
+    <rect x="335" y="102" width="130" height="85" rx="12" fill="#040f1a"/>
+    <circle cx="400" cy="134" r="18" fill="#00C265"/>
+    <circle cx="400" cy="129" r="6" fill="#ffffff"/>
+    <path d="M389 144 C389 138 411 138 411 144" fill="#ffffff"/>
+    <text x="400" y="173" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1">TOP NODE</text>
+  </g>
+
+  <!-- Crown Badge -->
+  <circle cx="458" cy="108" r="16" fill="#e05822" filter="url(#mShadow)"/>
+  <path d="M450 113 L452 103 L458 108 L464 103 L466 113 Z" fill="#ffffff"/>
+
+  <!-- Level 2 Nodes -->
+  <g filter="url(#mShadow)">
+    <rect x="175" y="258" width="120" height="66" rx="10" fill="#ffffff" stroke="#00C265" stroke-width="2.5"/>
+    <circle cx="205" cy="291" r="15" fill="#00C265" fill-opacity="0.15"/>
+    <circle cx="205" cy="287" r="5" fill="#00C265"/>
+    <path d="M196 299 C196 294 214 294 214 299" fill="#00C265"/>
+    <text x="228" y="288" fill="#040f1a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Left Leg</text>
+    <text x="228" y="303" fill="#00C265" font-family="system-ui, sans-serif" font-size="10" font-weight="700">+24% PV</text>
+  </g>
+
+  <g filter="url(#mShadow)">
+    <rect x="505" y="258" width="120" height="66" rx="10" fill="#ffffff" stroke="#00C265" stroke-width="2.5"/>
+    <circle cx="535" cy="291" r="15" fill="#00C265" fill-opacity="0.15"/>
+    <circle cx="535" cy="287" r="5" fill="#00C265"/>
+    <path d="M526 299 C526 294 544 294 544 299" fill="#00C265"/>
+    <text x="558" y="288" fill="#040f1a" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Right Leg</text>
+    <text x="558" y="303" fill="#00C265" font-family="system-ui, sans-serif" font-size="10" font-weight="700">+32% PV</text>
+  </g>
+
+  <!-- Level 3 Member Cards -->
+  <g filter="url(#mShadow)">
+    <rect x="115" y="375" width="80" height="58" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <circle cx="155" cy="398" r="11" fill="#040f1a"/>
+    <rect x="132" y="416" width="46" height="6" rx="3" fill="#00C265"/>
+  </g>
+  <g filter="url(#mShadow)">
+    <rect x="275" y="375" width="80" height="58" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <circle cx="315" cy="398" r="11" fill="#e05822"/>
+    <rect x="292" y="416" width="46" height="6" rx="3" fill="#cbd5e1"/>
+  </g>
+  <g filter="url(#mShadow)">
+    <rect x="445" y="375" width="80" height="58" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <circle cx="485" cy="398" r="11" fill="#00C265"/>
+    <rect x="462" y="416" width="46" height="6" rx="3" fill="#040f1a"/>
+  </g>
+  <g filter="url(#mShadow)">
+    <rect x="605" y="375" width="80" height="58" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <circle cx="645" cy="398" r="11" fill="#040f1a"/>
+    <rect x="622" y="416" width="46" height="6" rx="3" fill="#e05822"/>
+  </g>
+
+  <!-- Center Commission Engine Pill -->
+  <g filter="url(#mShadow)">
+    <rect x="305" y="452" width="190" height="46" rx="8" fill="#040f1a"/>
+    <text x="400" y="479" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="1.5">MLM ENGINE</text>
+  </g>
+</svg>

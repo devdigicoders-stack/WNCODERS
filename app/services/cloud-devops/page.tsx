@@ -31,6 +31,7 @@ import {
 import { FaWhatsapp } from 'react-icons/fa';
 import DemoModal from '../../../components/DemoModal';
 import TechStack from '../../../components/TechStack';
+import ServiceOfferingGrid from '../../../components/ServiceOfferingGrid';
 
 export default function CloudDevOps() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -40,33 +41,33 @@ export default function CloudDevOps() {
     {
       title: 'Cloud Strategy & Architecture',
       desc: 'High-availability, cost-governed cloud architecture design for AWS, Microsoft Azure, and Google Cloud.',
-      icon: <LuCloud size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.44.13.jpeg',
     },
     {
       title: 'Kubernetes & Containerization',
       desc: 'Docker containerization and Kubernetes (EKS, AKS, GKE) orchestration for resilient microservices.',
-      icon: <LuLayers size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.45.14.jpeg',
     },
     {
       title: 'CI/CD Pipeline Automation',
       desc: 'Automate build, automated testing, security gates, and zero-downtime blue/green deployments.',
-      icon: <LuRefreshCw size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.54.22.jpeg',
     },
     {
       title: 'Infrastructure as Code (IaC)',
       desc: 'Provision and maintain immutable infrastructure via Terraform, OpenTofu, and Ansible playbooks.',
-      icon: <LuServer size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.54.08.jpeg',
     },
     {
       title: 'Cloud Security & DevSecOps',
       desc: 'Automated vulnerability scanning, secrets rotation with HashiCorp Vault, and IAM zero-trust policies.',
-      icon: <LuShieldCheck size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.55.41.jpeg',
     },
     {
       title: '24/7 SRE & Observability',
       desc: 'Round-the-clock monitoring, distributed tracing with Prometheus & Grafana, and rapid incident response.',
-      icon: <LuActivity size={30} />
-    }
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.56.17.jpeg',
+    },
   ];
 
   const processSteps = [
@@ -214,20 +215,11 @@ export default function CloudDevOps() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {offerings.map((offer, idx) => (
-              <div 
-                key={idx} 
-                className="bg-white rounded-none p-8 border border-gray-100 shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1.5 transition-all duration-300 text-center flex flex-col items-center group"
-              >
-                <div className="w-16 h-16 rounded-none bg-gray-50 flex items-center justify-center text-[#00C265] mb-6 group-hover:bg-[#00C265] group-hover:text-white transition-all duration-300 shadow-sm">
-                  {offer.icon}
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-[#00C265] transition-colors">{offer.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{offer.desc}</p>
-              </div>
-            ))}
-          </div>
+          <ServiceOfferingGrid
+            offerings={offerings}
+            badgeLabel="Cloud & DevOps"
+            onSelect={() => setIsModalOpen(true)}
+          />
         </div>
       </section>
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { LuX } from 'react-icons/lu';
 import { toast } from 'react-toastify';
 
@@ -7,15 +7,25 @@ interface DemoModalProps {
   onClose: () => void;
   title?: string;
   subtitle?: string;
+  defaultMessage?: string;
 }
 
-export default function DemoModal({ isOpen, onClose, title, subtitle }: DemoModalProps) {
+export default function DemoModal({ isOpen, onClose, title, subtitle, defaultMessage }: DemoModalProps) {
   const [formData, setFormData] = useState({
     fullName: '',
     phoneNumber: '',
-    message: ''
+    message: defaultMessage || ''
   });
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setFormData((prev) => ({
+        ...prev,
+        message: defaultMessage || ''
+      }));
+    }
+  }, [isOpen, defaultMessage]);
 
   if (!isOpen) return null;
 

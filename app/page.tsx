@@ -9,6 +9,7 @@ import StatsBar from '../components/StatsBar';
 import TechStack from '../components/TechStack';
 import Process from '../components/Process';
 import Portfolio from '../components/Portfolio';
+import OurProductsSection from '../components/OurProductsSection';
 import Testimonials from '../components/Testimonials';
 import CTA from '../components/CTA';
 import BlogSection from '../components/BlogSection';
@@ -30,13 +31,14 @@ export default function Home() {
 
       {/* Client Logos Ticker */}
       <ClientLogoTicker />
-
+      <OurProductsSection compactHeader showTabs={false} showViewAll />
       {/* Partnership Section */}
       <Partnership />
 
       {/* New Components */}
       <Process />
       <Portfolio />
+      
       <BlogSection />
       <TechStack />
       <Services />

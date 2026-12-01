@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="erpGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00C265"/>
+      <stop offset="100%" stop-color="#00944d"/>
+    </linearGradient>
+    <linearGradient id="erpNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1f33"/>
+      <stop offset="100%" stop-color="#040f1a"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#040f1a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="#ffffff"/>
+  <!-- Isometric Base Platform -->
+  <polygon points="400,485 110,340 400,195 690,340" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="2"/>
+  <polygon points="400,470 140,340 400,210 660,340" fill="#f8fafc"/>
+
+  <!-- Connection Lines -->
+  <path d="M235 310 L350 265 M565 310 L450 265 M255 390 L365 340 M545 390 L435 340" stroke="#00C265" stroke-width="2.5" stroke-dasharray="6,5" fill="none"/>
+
+  <!-- Central ERP Hub Cube -->
+  <g filter="url(#cardShadow)">
+    <polygon points="400,190 485,232 400,275 315,232" fill="#00C265"/>
+    <polygon points="315,232 400,275 400,360 315,317" fill="#040f1a"/>
+    <polygon points="485,232 400,275 400,360 485,317" fill="#0d233a"/>
+    <text x="400" y="241" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="22" letter-spacing="2">ERP</text>
+  </g>
+
+  <!-- Main Dashboard Screen Left -->
+  <g filter="url(#cardShadow)">
+    <rect x="115" y="135" width="215" height="150" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="115" y="135" width="215" height="28" rx="12" fill="#040f1a"/>
+    <rect x="115" y="151" width="215" height="12" fill="#040f1a"/>
+    <circle cx="132" cy="149" r="4" fill="#e05822"/>
+    <circle cx="145" cy="149" r="4" fill="#f59e0b"/>
+    <circle cx="158" cy="149" r="4" fill="#00C265"/>
+    <text x="225" y="153" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">FINANCE &amp; LEDGER</text>
+    <!-- Bar Chart -->
+    <rect x="135" y="232" width="18" height="35" rx="3" fill="#cbd5e1"/>
+    <rect x="161" y="212" width="18" height="55" rx="3" fill="#00C265"/>
+    <rect x="187" y="192" width="18" height="75" rx="3" fill="#040f1a"/>
+    <rect x="213" y="205" width="18" height="62" rx="3" fill="#00C265"/>
+    <rect x="239" y="180" width="18" height="87" rx="3" fill="#e05822"/>
+    <rect x="265" y="196" width="18" height="71" rx="3" fill="#00C265"/>
+    <rect x="291" y="176" width="18" height="91" rx="3" fill="#040f1a"/>
+  </g>
+
+  <!-- Supply Chain & Warehouse Card Right -->
+  <g filter="url(#cardShadow)">
+    <rect x="470" y="125" width="215" height="150" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="470" y="125" width="215" height="28" rx="12" fill="url(#erpGreen)"/>
+    <rect x="470" y="141" width="215" height="12" fill="#00C265"/>
+    <text x="578" y="143" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">INVENTORY &amp; STOCK</text>
+    <!-- Progress Rows -->
+    <rect x="490" y="172" width="90" height="8" rx="4" fill="#040f1a"/>
+    <rect x="490" y="186" width="175" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="490" y="186" width="135" height="8" rx="4" fill="#00C265"/>
+    <rect x="490" y="206" width="75" height="8" rx="4" fill="#040f1a"/>
+    <rect x="490" y="220" width="175" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="490" y="220" width="110" height="8" rx="4" fill="#e05822"/>
+    <rect x="490" y="240" width="110" height="8" rx="4" fill="#040f1a"/>
+    <rect x="490" y="254" width="175" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="490" y="254" width="155" height="8" rx="4" fill="#00C265"/>
+  </g>
+
+  <!-- Bottom Module Pills -->
+  <g filter="url(#cardShadow)">
+    <rect x="135" y="365" width="165" height="72" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <circle cx="168" cy="401" r="18" fill="#00C265" fill-opacity="0.15"/>
+    <path d="M161 401 l5 5 l10 -10" stroke="#00C265" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="196" y="396" fill="#040f1a" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Procurement</text>
+    <text x="196" y="413" fill="#64748b" font-family="system-ui, sans-serif" font-size="10.5">Automated POs</text>
+  </g>
+
+  <g filter="url(#cardShadow)">
+    <rect x="500" y="365" width="165" height="72" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <circle cx="533" cy="401" r="18" fill="#e05822" fill-opacity="0.15"/>
+    <rect x="524" y="392" width="18" height="18" rx="3" stroke="#e05822" stroke-width="2.5" fill="none"/>
+    <text x="561" y="396" fill="#040f1a" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Cloud Sync</text>
+    <text x="561" y="413" fill="#64748b" font-family="system-ui, sans-serif" font-size="10.5">Multi-Branch Live</text>
+  </g>
+
+  <!-- Gear Badges -->
+  <circle cx="400" cy="438" r="28" fill="url(#erpNavy)" filter="url(#cardShadow)"/>
+  <circle cx="400" cy="438" r="11" stroke="#00C265" stroke-width="4" fill="none"/>
+  <circle cx="400" cy="438" r="3" fill="#e05822"/>
+</svg>

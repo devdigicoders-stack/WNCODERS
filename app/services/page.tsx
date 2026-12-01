@@ -5,28 +5,13 @@ import Link from 'next/link';
 import { 
   LuArrowRight, 
   LuCheck, 
-  LuUsers, 
-  LuCode, 
-  LuSmartphone, 
-  LuCloud, 
-  LuPenTool, 
-  LuMegaphone, 
   LuServer, 
-  LuDatabase,
-  LuCircleCheck,
   LuShieldCheck,
   LuZap,
   LuChevronDown,
   LuSparkles,
   LuCircleHelp,
   LuMapPin,
-  LuAward,
-  LuActivity,
-  LuTrendingUp,
-  LuFileText,
-  LuBuilding2,
-  LuMicroscope,
-  LuUserCog,
   LuLayers,
   LuX
 } from 'react-icons/lu';
@@ -34,6 +19,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import DemoModal from '../../components/DemoModal';
 import Portfolio from '../../components/Portfolio';
 import TechStack from '../../components/TechStack';
+import OurProductsSection from '../../components/OurProductsSection';
 
 export default function ServicesPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -52,7 +38,7 @@ export default function ServicesPage() {
       href: '/services/web-development', 
       badge: 'Full-Stack Next.js 15',
       desc: 'Handcrafted, high-converting web applications with sub-second page delivery, SEO dominance, and headless API architecture.', 
-      icon: <LuCode size={26} />, 
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 14.01.40.jpeg', 
       features: ['Next.js 15 & TypeScript', 'Enterprise E-Commerce', 'B2B Client Portals', 'Sub-Second PageSpeed (95+)'] 
     },
     { 
@@ -60,7 +46,7 @@ export default function ServicesPage() {
       href: '/services/app-development', 
       badge: 'iOS, Android & Flutter',
       desc: 'High-performance native and cross-platform mobile apps engineered for 60fps fluidity with Qatar payment gateway integration.', 
-      icon: <LuSmartphone size={26} />, 
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 14.02.19.jpeg', 
       features: ['Native Swift & Kotlin', 'Fluid Cross-Platform Flutter', 'QPay & Apple Pay In-App', 'App Store Approval Guarantee'] 
     },
     { 
@@ -68,7 +54,7 @@ export default function ServicesPage() {
       href: '/services/cloud-devops', 
       badge: 'AWS & Azure Qatar',
       desc: 'Modernize your enterprise infrastructure with automated GitOps CI/CD pipelines, Kubernetes, and GCC data sovereignty.', 
-      icon: <LuCloud size={26} />, 
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 14.04.35.jpeg', 
       features: ['Terraform IaC Automation', 'Docker & Kubernetes (EKS/AKS)', 'Zero-Downtime Blue/Green CI/CD', '24/7 SRE Monitoring SLA'] 
     },
     { 
@@ -76,7 +62,7 @@ export default function ServicesPage() {
       href: '/services/ui-ux-design', 
       badge: 'Figma Systems & RTL',
       desc: 'Intuitive user research, clickable Figma design tokens, and bilingual Arabic (RTL) & English interfaces that maximize conversions.', 
-      icon: <LuPenTool size={26} />, 
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 14.06.26.jpeg', 
       features: ['WCAG 2.1 AA Accessibility', 'Bilingual Arabic & English UI', 'Interactive Figma Prototypes', '100% Dev-Ready Tokens'] 
     },
     { 
@@ -84,7 +70,7 @@ export default function ServicesPage() {
       href: '/services/digital-marketing', 
       badge: 'Google & Meta Partner',
       desc: 'Data-driven technical SEO, certified Google Ads management, and paid social funnels delivering high-intent buyer leads.', 
-      icon: <LuMegaphone size={26} />, 
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 14.08.10.jpeg', 
       features: ['Google Qatar SEO Dominance', 'High-ROAS Paid Ad Campaigns', 'Server-Side GA4 Telemetry', 'Strict CPA & Lead Tracking'] 
     },
     { 
@@ -92,54 +78,9 @@ export default function ServicesPage() {
       href: '/services/database-api-integration', 
       badge: 'High-Throughput Clusters',
       desc: 'Connect disparate software systems, eliminate operational silos, and build low-latency REST and GraphQL microservice pipelines.', 
-      icon: <LuDatabase size={26} />, 
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 14.12.13.jpeg', 
       features: ['PostgreSQL & MongoDB Clusters', 'Sub-5ms Redis Caching', 'QPay / CBQ / QNB Banking APIs', 'Apache Kafka Event Streams'] 
     },
-  ];
-
-  const enterpriseSolutions = [
-    {
-      icon: <LuUsers size={26} />,
-      title: "HRMS & Payroll Portal",
-      subtitle: "Qatar WPS Compliant",
-      desc: "Automate workforce attendance, leave approvals, end-of-service gratuity, and automated Qatar WPS salary file generation.",
-      tags: ["Qatar WPS", "Biometric Sync", "Self-Service", "Payroll Automation"]
-    },
-    {
-      icon: <LuUserCog size={26} />,
-      title: "Custom CRM Systems",
-      subtitle: "Enterprise Lead Automation",
-      desc: "Accelerate deal velocity with custom sales pipelines, automated WhatsApp lead sync, and multi-channel support ticketing.",
-      tags: ["Lead Scoring", "WhatsApp API", "Sales Pipeline", "Email Drips"]
-    },
-    {
-      icon: <LuTrendingUp size={26} />,
-      title: "Enterprise ERP Suites",
-      subtitle: "Operations & Supply Chain",
-      desc: "End-to-end operational visibility connecting procurement, warehouse inventory, logistics tracking, and financial ledgers.",
-      tags: ["Multi-Warehouse", "Supply Chain", "Real-Time Ledger", "Role-Based ACL"]
-    },
-    {
-      icon: <LuFileText size={26} />,
-      title: "Smart Billing & POS",
-      subtitle: "Electronic Invoicing",
-      desc: "Point-of-sale and invoicing software featuring barcode scanning, thermal receipt generation, and automated tax reporting.",
-      tags: ["E-Invoicing", "Thermal Printing", "Inventory Sync", "Offline Mode"]
-    },
-    {
-      icon: <LuBuilding2 size={26} />,
-      title: "Hospital & Clinic EMR",
-      subtitle: "Healthcare Management",
-      desc: "Streamlined patient appointments, electronic medical records (EMR), doctor scheduling, and insurance claim workflows.",
-      tags: ["Doctor Schedules", "EMR Records", "Pharmacy Billing", "Patient Portal"]
-    },
-    {
-      icon: <LuMicroscope size={26} />,
-      title: "Diagnostic Lab Software",
-      subtitle: "Sample & Report Automation",
-      desc: "Track patient pathology samples, automate test result calculation, and deliver instant PDF reports directly via WhatsApp and SMS.",
-      tags: ["Barcode Tracking", "Automated PDF", "SMS / WhatsApp", "QC Analytics"]
-    }
   ];
 
   const servicesFaqs = [
@@ -270,129 +211,54 @@ export default function ServicesPage() {
             {coreServices.map((service, index) => (
               <div 
                 key={index} 
-                className="bg-white rounded-none p-8 shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.12)] border border-gray-100 hover:border-[#00C265]/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white rounded-none overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.12)] border border-gray-100 hover:border-[#00C265]/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-13 h-13 rounded-none bg-[#00C265]/10 text-[#00C265] flex items-center justify-center group-hover:bg-[#00C265] group-hover:text-white transition-all duration-300 shadow-sm">
-                      {service.icon}
-                    </div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#00C265] bg-[#00C265]/5 px-2.5 py-1 rounded-none border border-[#00C265]/10">
-                      {service.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="text-[#040f1a] text-xl font-bold mb-3 group-hover:text-[#00C265] transition-colors">
-                    {service.title}
-                  </h3>
-                  
-                  <p className="text-gray-500 text-[13.5px] leading-relaxed mb-6">
-                    {service.desc}
-                  </p>
-
-                  <ul className="space-y-2.5 mb-8 pt-4 border-t border-gray-100">
-                    {service.features.map((feature, fIndex) => (
-                      <li key={fIndex} className="flex items-center gap-2.5 text-[13px] text-gray-700 font-medium">
-                        <div className="w-4 h-4 rounded-none bg-[#00C265]/10 text-[#00C265] flex items-center justify-center shrink-0">
-                          <LuCheck size={12} strokeWidth={3} />
-                        </div>
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="relative w-full aspect-[2/1] bg-slate-50 border-b border-gray-100 overflow-hidden">
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-contain object-center group-hover:scale-105 transition-transform duration-500"
+                    unoptimized
+                  />
                 </div>
 
-                <Link 
-                  href={service.href} 
-                  className="inline-flex items-center justify-between w-full pt-4 border-t border-gray-100 text-gray-900 group-hover:text-[#00C265] font-bold text-sm transition-colors"
-                >
-                  <span>Explore Service</span>
-                  <LuArrowRight size={16} className="transform group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* 3. INDUSTRY SOFTWARE SOLUTIONS (Enterprise SaaS & Portals) */}
-      <section className="bg-[#fbfdfc] pt-12 sm:pt-14 pb-14 sm:pb-16 px-6 sm:px-10 border-b border-gray-100" id="solutions">
-        <div className="max-w-[1400px] mx-auto">
-          
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#00C265]/10 text-[#00C265] text-xs font-bold tracking-wider mb-3 border border-[#00C265]/20 uppercase">
-              <LuBuilding2 size={14} />
-              <span>CUSTOM ENTERPRISE SOFTWARE</span>
-            </div>
-            <h2 className="text-[#040f1a] text-2xl sm:text-3xl lg:text-[34px] font-bold leading-tight mb-3">
-              Specialized Business <span className="text-[#00C265]">Software Solutions</span>
-            </h2>
-            <p className="text-gray-500 text-[14.5px] sm:text-[15.5px] leading-relaxed">
-              Tailored software architectures designed to automate operations, manage resources, and eliminate manual bottlenecks.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {enterpriseSolutions.map((solution, idx) => (
-              <div 
-                key={idx} 
-                className="bg-white rounded-none p-8 border border-gray-100 shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="w-13 h-13 rounded-none bg-[#00C265]/10 text-[#00C265] flex items-center justify-center mb-6 group-hover:bg-[#00C265] group-hover:text-white transition-all duration-300 shadow-sm">
-                    {solution.icon}
-                  </div>
-                  
-                  <h3 className="text-[#040f1a] font-bold text-xl mb-1 group-hover:text-[#00C265] transition-colors">
-                    {solution.title}
-                  </h3>
-                  
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#00C265] block mb-3">
-                    {solution.subtitle}
-                  </span>
-
-                  <p className="text-gray-500 text-[13.5px] leading-relaxed mb-6">
-                    {solution.desc}
-                  </p>
-                </div>
-
-                <div>
-                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-gray-100 mb-6">
-                    {solution.tags.map((tag, tIdx) => (
-                      <span key={tIdx} className="text-[11px] font-semibold text-gray-600 bg-gray-50 px-2.5 py-1 rounded-none border border-gray-100">
-                        {tag}
+                <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
+                  <div>
+                    <div className="mb-4">
+                      <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#00C265] bg-[#00C265]/5 px-2.5 py-1 rounded-none border border-[#00C265]/10">
+                        {service.badge}
                       </span>
-                    ))}
+                    </div>
+
+                    <h3 className="text-[#040f1a] text-xl font-bold mb-3 group-hover:text-[#00C265] transition-colors">
+                      {service.title}
+                    </h3>
+                    
+                    <p className="text-gray-500 text-[13.5px] leading-relaxed mb-6">
+                      {service.desc}
+                    </p>
+
+                    <ul className="space-y-2.5 mb-8 pt-4 border-t border-gray-100">
+                      {service.features.map((feature, fIndex) => (
+                        <li key={fIndex} className="flex items-center gap-2.5 text-[13px] text-gray-700 font-medium">
+                          <div className="w-4 h-4 rounded-none bg-[#00C265]/10 text-[#00C265] flex items-center justify-center shrink-0">
+                            <LuCheck size={12} strokeWidth={3} />
+                          </div>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <button 
-                    onClick={() => setIsModalOpen(true)}
-                    className="inline-flex items-center gap-2 text-gray-900 group-hover:text-[#00C265] font-bold text-sm transition-colors"
+                  <Link 
+                    href={service.href} 
+                    className="inline-flex items-center justify-between w-full pt-4 border-t border-gray-100 text-gray-900 group-hover:text-[#00C265] font-bold text-sm transition-colors"
                   >
-                    <span>Request Live Demo</span>
+                    <span>Explore Service</span>
                     <LuArrowRight size={16} className="transform group-hover:translate-x-1 transition-transform" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Quick Value Ribbon */}
-          <div className="w-full bg-[#040f1a] rounded-none p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border border-gray-800 shadow-[0_10px_35px_rgba(0,0,0,0.1)]">
-            {[
-              { icon: <LuShieldCheck size={22} />, title: "Bank-Grade Encryption", desc: "AES-256 data protection at rest and in-transit" },
-              { icon: <LuAward size={22} />, title: "Agile 2-Week Sprints", desc: "Rapid deployment with clickable weekly demo builds" },
-              { icon: <LuZap size={22} />, title: "Qatar Cloud Ready", desc: "Hosted in Microsoft Azure Qatar & Google Cloud Doha" },
-              { icon: <LuUsers size={22} />, title: "Dedicated SLA Support", desc: "Direct Qatar engineer access with guaranteed response" },
-            ].map((ribbon, rIdx) => (
-              <div key={rIdx} className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-none bg-[#00C265]/10 border border-[#00C265]/20 text-[#00C265] flex items-center justify-center shrink-0">
-                  {ribbon.icon}
-                </div>
-                <div>
-                  <h4 className="text-white font-bold text-sm mb-1">{ribbon.title}</h4>
-                  <p className="text-gray-400 text-xs leading-relaxed">{ribbon.desc}</p>
+                  </Link>
                 </div>
               </div>
             ))}
@@ -400,6 +266,9 @@ export default function ServicesPage() {
 
         </div>
       </section>
+
+      {/* 3. OUR SOFTWARE PRODUCTS SECTION (Same as Home Page) */}
+      <OurProductsSection id="solutions" compactHeader showTabs={false} showViewAll />
 
       {/* 4. TECHNICAL SKILLS & MODERN TECH STACK */}
       <TechStack category="default" />

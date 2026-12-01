@@ -29,6 +29,7 @@ import {
 import { FaWhatsapp } from 'react-icons/fa';
 import DemoModal from '../../../components/DemoModal';
 import TechStack from '../../../components/TechStack';
+import ServiceOfferingGrid from '../../../components/ServiceOfferingGrid';
 
 export default function DatabaseApiIntegration() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -38,33 +39,33 @@ export default function DatabaseApiIntegration() {
     {
       title: 'High-Throughput Database Design',
       desc: 'Architecting distributed PostgreSQL, MongoDB, and Redis clusters optimized for massive transactional volume.',
-      icon: <LuDatabase size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 13.30.52 copy.jpeg',
     },
     {
       title: 'Custom RESTful & GraphQL APIs',
       desc: 'Building type-safe, low-latency microservices APIs with OpenAPI/Swagger documentation and automated rate limiting.',
-      icon: <LuCode size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 13.27.20.jpeg',
     },
     {
       title: 'Qatar Payment & Third-Party APIs',
       desc: 'Seamless integration with QPay, CBQ, QNB, Commercial Bank, Apple Pay, CRMs, ERPs, and cloud services.',
-      icon: <LuLink size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 13.28.21.jpeg',
     },
     {
       title: 'Real-Time Event Streaming & Queues',
       desc: 'Ultra-fast event-driven architectures utilizing Apache Kafka, RabbitMQ, and Redis Pub/Sub pipelines.',
-      icon: <LuNetwork size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 13.29.57.jpeg',
     },
     {
       title: 'High Availability & Auto-Failover',
       desc: 'Multi-zone database replication, automated cluster failover, read-replicas, and sub-second failover recovery.',
-      icon: <LuZap size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 13.30.52.jpeg',
     },
     {
       title: 'Database Security & GCC Compliance',
       desc: 'End-to-end data encryption at rest and in transit, strict RBAC, automated audits, and Qatar NCSA compliance.',
-      icon: <LuShieldCheck size={30} />
-    }
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 13.31.43.jpeg',
+    },
   ];
 
   const processSteps = [
@@ -212,20 +213,11 @@ export default function DatabaseApiIntegration() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {offerings.map((offer, idx) => (
-              <div 
-                key={idx} 
-                className="bg-white rounded-none p-8 border border-gray-100 shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1.5 transition-all duration-300 text-center flex flex-col items-center group"
-              >
-                <div className="w-16 h-16 rounded-none bg-gray-50 flex items-center justify-center text-[#00C265] mb-6 group-hover:bg-[#00C265] group-hover:text-white transition-all duration-300 shadow-sm">
-                  {offer.icon}
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-[#00C265] transition-colors">{offer.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{offer.desc}</p>
-              </div>
-            ))}
-          </div>
+          <ServiceOfferingGrid
+            offerings={offerings}
+            badgeLabel="Data & API"
+            onSelect={() => setIsModalOpen(true)}
+          />
         </div>
       </section>
 

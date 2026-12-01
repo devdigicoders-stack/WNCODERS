@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <filter id="bcShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#040f1a" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="#ffffff"/>
+
+  <!-- Isometric Base Platform -->
+  <polygon points="400,490 120,350 400,210 680,350" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="2"/>
+  <polygon points="400,468 165,350 400,232 635,350" fill="#f8fafc"/>
+
+  <!-- Chain Network Links -->
+  <path d="M235 280 L400 205 L565 280 L400 355 Z" stroke="#00C265" stroke-width="3" fill="none" stroke-dasharray="7,5"/>
+  <line x1="400" y1="205" x2="400" y2="355" stroke="#040f1a" stroke-width="2" stroke-dasharray="4,4"/>
+
+  <!-- Top Cube -->
+  <g filter="url(#bcShadow)">
+    <polygon points="400,120 460,150 400,180 340,150" fill="#00C265"/>
+    <polygon points="340,150 400,180 400,242 340,212" fill="#040f1a"/>
+    <polygon points="460,150 400,180 400,242 460,212" fill="#0f2942"/>
+    <circle cx="400" cy="150" r="10" fill="#ffffff"/>
+  </g>
+
+  <!-- Left Cube -->
+  <g filter="url(#bcShadow)">
+    <polygon points="235,215 290,242 235,270 180,242" fill="#e05822"/>
+    <polygon points="180,242 235,270 235,326 180,298" fill="#040f1a"/>
+    <polygon points="290,242 235,270 235,326 290,298" fill="#0f2942"/>
+  </g>
+
+  <!-- Right Cube -->
+  <g filter="url(#bcShadow)">
+    <polygon points="565,215 620,242 565,270 510,242" fill="#00C265"/>
+    <polygon points="510,242 565,270 565,326 510,298" fill="#040f1a"/>
+    <polygon points="620,242 565,270 565,326 620,298" fill="#0f2942"/>
+  </g>
+
+  <!-- Center Security Shield & Ledger Banner -->
+  <g filter="url(#bcShadow)">
+    <rect x="295" y="295" width="210" height="125" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="295" y="295" width="210" height="32" rx="12" fill="#040f1a"/>
+    <rect x="295" y="315" width="210" height="12" fill="#040f1a"/>
+    <text x="400" y="316" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="1.5">SMART LEDGER</text>
+
+    <!-- Shield Icon -->
+    <path d="M352 344 L374 352 V372 C374 386 352 396 352 396 C352 396 330 386 330 372 V352 Z" fill="#00C265"/>
+    <path d="M344 370 l6 6 l12 -12" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Hash Bars -->
+    <rect x="390" y="352" width="94" height="10" rx="4" fill="#040f1a"/>
+    <rect x="390" y="370" width="76" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="390" y="386" width="88" height="8" rx="4" fill="#00C265"/>
+  </g>
+
+  <!-- Bottom Verified Node Pill -->
+  <g filter="url(#bcShadow)">
+    <rect x="315" y="445" width="170" height="44" rx="22" fill="#040f1a"/>
+    <circle cx="342" cy="467" r="10" fill="#00C265"/>
+    <path d="M337 467 l3 3 l7 -7" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text x="415" y="472" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1">BLOCKCHAIN</text>
+  </g>
+</svg>

@@ -32,6 +32,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import DemoModal from '../../../components/DemoModal';
 import Portfolio from '../../../components/Portfolio';
 import TechStack from '../../../components/TechStack';
+import ServiceOfferingGrid from '../../../components/ServiceOfferingGrid';
 
 export default function AppDevelopment() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -41,33 +42,33 @@ export default function AppDevelopment() {
     {
       title: 'iOS App Development',
       desc: 'High-performance native iOS apps built with Swift & SwiftUI, optimized for iPhone & iPad.',
-      icon: <SiApple size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.30.12.jpeg',
     },
     {
       title: 'Android App Development',
       desc: 'Scalable, modern Android applications built using Kotlin & Jetpack Compose across all devices.',
-      icon: <SiAndroid size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.34.16.jpeg',
     },
     {
       title: 'Cross-Platform Apps',
       desc: 'Fluid, single-codebase iOS & Android apps engineered with Flutter and React Native.',
-      icon: <LuLayers size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.34.10.jpeg',
     },
     {
       title: 'Mobile UI/UX Design',
       desc: 'Intuitive touch interactions, thumb-friendly navigation, and pixel-perfect design systems.',
-      icon: <LuPenTool size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.38.04.jpeg',
     },
     {
       title: 'Backend & Cloud APIs',
       desc: 'High-concurrency microservices, GraphQL, WebSockets, and real-time database synchronizations.',
-      icon: <LuCode size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.38.10.jpeg',
     },
     {
       title: 'App Store Maintenance & ASO',
       desc: 'Continuous version upgrades, crash telemetry monitoring, OS compliance, and App Store ranking.',
-      icon: <LuSettings size={30} />
-    }
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 12.41.35.jpeg',
+    },
   ];
 
   const processSteps = [
@@ -199,20 +200,11 @@ export default function AppDevelopment() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {offerings.map((offer, idx) => (
-              <div 
-                key={idx} 
-                className="bg-white rounded-none p-8 border border-gray-100 shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1.5 transition-all duration-300 text-center flex flex-col items-center group"
-              >
-                <div className="w-16 h-16 rounded-none bg-gray-50 flex items-center justify-center text-[#00C265] mb-6 group-hover:bg-[#00C265] group-hover:text-white transition-all duration-300 shadow-sm">
-                  {offer.icon}
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-[#00C265] transition-colors">{offer.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{offer.desc}</p>
-              </div>
-            ))}
-          </div>
+          <ServiceOfferingGrid
+            offerings={offerings}
+            badgeLabel="App Solution"
+            onSelect={() => setIsModalOpen(true)}
+          />
         </div>
       </section>
 

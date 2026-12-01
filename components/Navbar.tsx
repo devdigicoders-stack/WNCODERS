@@ -442,6 +442,7 @@ export default function Navbar() {
             </div>
 
             <NavLink href="/blog" label="Blog" currentPath={pathname} />
+            <NavLink href="/products" label="Products" currentPath={pathname} />
             <NavLink href="/team" label="Our Team" currentPath={pathname} />
 
           </div>
@@ -555,6 +556,7 @@ export default function Navbar() {
             <NavLink href="/portfolio/projects" label="Our Projects" currentPath={pathname} onClick={closeMobileMenu} />
           </div>
 
+          <NavLink href="/products" label="Products" currentPath={pathname} onClick={closeMobileMenu} />
           <NavLink href="/team" label="Our Team" currentPath={pathname} onClick={closeMobileMenu} />
           <NavLink href="/blog" label="Blog" currentPath={pathname} onClick={closeMobileMenu} />
 

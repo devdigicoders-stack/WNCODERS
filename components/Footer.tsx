@@ -110,6 +110,7 @@ export default function Footer() {
               {[
                 { name: 'Home', href: '/' },
                 { name: 'About Us', href: '/about' },
+                { name: 'Our Products', href: '/products' },
                 { name: 'All Services', href: '/services' },
                 { name: 'Portfolio Projects', href: '/portfolio/projects' },
                 { name: 'Our Clients', href: '/portfolio/clients' },

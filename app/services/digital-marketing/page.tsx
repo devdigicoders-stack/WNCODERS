@@ -30,6 +30,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import DemoModal from '../../../components/DemoModal';
 import Portfolio from '../../../components/Portfolio';
 import TechStack from '../../../components/TechStack';
+import ServiceOfferingGrid from '../../../components/ServiceOfferingGrid';
 
 export default function DigitalMarketingSEO() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -39,33 +40,33 @@ export default function DigitalMarketingSEO() {
     {
       title: 'Search Engine Optimization (SEO)',
       desc: 'Technical site audits, high-intent Arabic & English keyword research, and white-hat link acquisition to dominate Google Qatar.',
-      icon: <LuSearch size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 13.36.48.jpeg',
     },
     {
       title: 'Performance Google Ads (PPC)',
       desc: 'High-converting Google Search, Display, Shopping, and Performance Max campaigns with strict CPA and ROI governance.',
-      icon: <LuTarget size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 13.37.26.jpeg',
     },
     {
       title: 'Social Media Paid Acquisition',
       desc: 'Hyper-targeted Meta Ads (Instagram & Facebook), TikTok Ads, and LinkedIn B2B campaigns reaching affluent Qatar audiences.',
-      icon: <LuUsers size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 13.38.27.jpeg',
     },
     {
       title: 'Conversion Rate Optimization (CRO)',
       desc: 'Landing page A/B testing, user journey heatmaps, and friction removal to turn clicks into profitable customers.',
-      icon: <LuTrendingUp size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 13.39.17.jpeg',
     },
     {
       title: 'Local Doha SEO & Maps Domination',
       desc: 'Google Business Profile optimization, local Arabic citations, and geo-targeted ranking across Doha, Lusail, and Al Wakrah.',
-      icon: <LuMapPin size={30} />
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 13.40.33.jpeg',
     },
     {
       title: 'GA4 Analytics & Telemetry Tracking',
       desc: 'Server-side Google Tag Manager, custom Looker Studio dashboards, and revenue-attribution telemetry setup.',
-      icon: <LuChartBar size={30} />
-    }
+      image: '/Serivices/WhatsApp Image 2026-12-01 at 13.41.09.jpeg',
+    },
   ];
 
   const processSteps = [
@@ -213,20 +214,11 @@ export default function DigitalMarketingSEO() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {offerings.map((offer, idx) => (
-              <div 
-                key={idx} 
-                className="bg-white rounded-none p-8 border border-gray-100 shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1.5 transition-all duration-300 text-center flex flex-col items-center group"
-              >
-                <div className="w-16 h-16 rounded-none bg-gray-50 flex items-center justify-center text-[#00C265] mb-6 group-hover:bg-[#00C265] group-hover:text-white transition-all duration-300 shadow-sm">
-                  {offer.icon}
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-[#00C265] transition-colors">{offer.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{offer.desc}</p>
-              </div>
-            ))}
-          </div>
+          <ServiceOfferingGrid
+            offerings={offerings}
+            badgeLabel="Growth & SEO"
+            onSelect={() => setIsModalOpen(true)}
+          />
         </div>
       </section>
 
