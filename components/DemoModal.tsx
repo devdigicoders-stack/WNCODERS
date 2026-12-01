@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { LuX } from 'react-icons/lu';
 import { toast } from 'react-toastify';
 
@@ -27,7 +28,7 @@ export default function DemoModal({ isOpen, onClose, title, subtitle, defaultMes
     }
   }, [isOpen, defaultMessage]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -69,10 +70,16 @@ export default function DemoModal({ isOpen, onClose, title, subtitle, defaultMes
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+      onClick={onClose}
+    >
       {/* Modal Container */}
-      <div className="w-full max-w-[480px] bg-white rounded-[20px] shadow-2xl relative animate-in fade-in zoom-in duration-200">
+      <div
+        className="w-full max-w-[480px] max-h-[90vh] overflow-y-auto bg-white rounded-[20px] shadow-2xl relative animate-in fade-in zoom-in duration-200"
+        onClick={(e) => e.stopPropagation()}
+      >
         
         {/* Close Button */}
         <button 
@@ -159,6 +166,7 @@ export default function DemoModal({ isOpen, onClose, title, subtitle, defaultMes
         </div>
 
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

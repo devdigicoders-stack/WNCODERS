@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -219,13 +220,13 @@ export default function OurProductsSection({
       </div>
 
       {/* Product Details Quick-View Modal */}
-      {selectedProduct && (
+      {selectedProduct && typeof document !== 'undefined' && createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#040f1a]/75 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-[9990] flex items-center justify-center bg-[#040f1a]/75 backdrop-blur-sm p-4"
           onClick={() => setSelectedProduct(null)}
         >
           <div
-            className="w-full max-w-2xl bg-white border border-gray-200 shadow-2xl overflow-hidden relative animate-in fade-in zoom-in duration-200"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white border border-gray-200 shadow-2xl relative animate-in fade-in zoom-in duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -310,7 +311,8 @@ export default function OurProductsSection({
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Enquiry / Demo Request Modal */}

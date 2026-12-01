@@ -15,11 +15,10 @@ const NavLink = ({ href, label, currentPath, onClick }: { href: string; label: s
     <Link
       href={href}
       onClick={onClick}
-      className={`relative px-4 py-2 rounded-lg font-semibold text-[15px] transition-all duration-300 group flex flex-col items-start lg:items-center justify-center w-full lg:w-auto ${isActive ? 'text-[#00C265] bg-[#00C265]/10' : 'text-gray-200 hover:text-[#00C265] hover:bg-[#00C265]/10'
+      className={`relative px-4 py-2 rounded-lg font-semibold text-[15px] transition-all duration-300 flex flex-col items-start lg:items-center justify-center w-full lg:w-auto ${isActive ? 'text-[#00C265] bg-[#00C265]/10' : 'text-gray-200 hover:text-[#00C265] hover:bg-[#00C265]/10'
         }`}
     >
       {label}
-      <span className={`absolute bottom-1.5 h-[2px] rounded-full bg-[#00C265] transition-all duration-300 ${isActive ? 'w-[50%]' : 'w-0 group-hover:w-[50%]'}`}></span>
     </Link>
   );
 };
@@ -361,7 +360,6 @@ export default function Navbar() {
               >
                 Services
                 <LuChevronDown size={14} className="transition-transform duration-300 group-hover:rotate-180 text-gray-400 group-hover:text-[#00C265]" />
-                <span className={`absolute bottom-1.5 left-1/2 -translate-x-1/2 h-[2px] rounded-full bg-[#00C265] transition-all duration-300 ${pathname.startsWith('/services') ? 'w-[50%]' : 'w-0 group-hover:w-[50%]'}`}></span>
               </Link>
 
               {/* Dropdown Menu */}
@@ -429,7 +427,6 @@ export default function Navbar() {
               <button className={`relative px-4 py-2 rounded-lg font-semibold text-[15px] transition-all duration-300 flex items-center gap-1.5 ${pathname.startsWith('/portfolio') ? 'text-[#00C265] bg-[#00C265]/10' : 'text-gray-200 hover:text-[#00C265] hover:bg-[#00C265]/10'}`}>
                 Portfolio
                 <LuChevronDown size={14} className="transition-transform duration-300 group-hover:rotate-180 text-gray-400 group-hover:text-[#00C265]" />
-                <span className={`absolute bottom-1.5 left-1/2 -translate-x-1/2 h-[2px] rounded-full bg-[#00C265] transition-all duration-300 ${pathname.startsWith('/portfolio') ? 'w-[50%]' : 'w-0 group-hover:w-[50%]'}`}></span>
               </button>
               <div className="absolute top-full left-0 mt-0 w-48 bg-white rounded-none shadow-[0_12px_35px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
                 <Link href="/portfolio/clients" className="block px-4 py-3 text-sm text-gray-700 hover:bg-[#00C265]/10 hover:text-[#00C265] font-semibold transition-colors">

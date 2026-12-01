@@ -16,9 +16,9 @@ export default function Footer() {
       {/* Massive Background Watermark Typography */}
       <div 
         aria-hidden="true" 
-        className="absolute -bottom-8 sm:-bottom-14 left-1/2 -translate-x-1/2 pointer-events-none z-0 select-none text-center w-full overflow-hidden"
+        className="absolute bottom-1 sm:bottom-0 left-1/2 -translate-x-1/2 pointer-events-none z-0 select-none text-center w-full px-4 overflow-hidden"
       >
-        <span className="text-[120px] sm:text-[200px] md:text-[260px] lg:text-[320px] font-black text-white/[0.025] tracking-tight leading-none block whitespace-nowrap font-sans">
+        <span className="text-[clamp(2.75rem,13.8vw,13rem)] font-black text-white/[0.025] tracking-tight leading-none block whitespace-nowrap font-sans">
           WNCODERS
         </span>
       </div>
